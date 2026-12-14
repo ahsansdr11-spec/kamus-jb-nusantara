@@ -28,18 +28,11 @@ function clean(s) {
 
 function buildPrompt(term, contextHint) {
   return [
-    `Kamu adalah leksikografer ahli dunia Jual Beli (JB) daring Indonesia (game, gadget, marketplace, rekber, hobi, jasa digital, otomotif, dan keamanan transaksi).`,
-    `Tugasmu: jelaskan istilah/singkatan/sebutan "${term}"${contextHint ? ` (konteks tambahan dari admin: ${contextHint})` : ""} untuk dimasukkan ke Kamus JB Indonesia.`,
-    `Aturan wajib:`,
-    `1. Balas HANYA dalam JSON valid tanpa markdown fence atau kata pengantar.`,
-    `2. Gunakan bahasa Indonesia yang sangat jelas, alami, mudah dipahami pemula, dan panjang penjelasan 2 sampai 3 kalimat (sekitar 220 sampai 380 karakter).`,
-    `3. DILARANG menggunakan tanda pisah panjang (em-dash) atau simbol bullet.`,
-    `4. Pilih "category" HANYA dari daftar ini: ${CATEGORIES.join(", ")}.`,
-    `5. Pilih "type" HANYA dari: Istilah, Singkatan, Sebutan, Peringatan.`,
-    `6. Pilih "risk" HANYA dari: Rendah, Sedang, Tinggi.`,
-    `Format JSON:`,
-    `{"term":"...","expansion":"kepanjangan atau padanan singkat","type":"Istilah","category":"...","risk":"Rendah","meaning":"...","example":"contoh kalimat chat JB Indonesia yang natural"}`,
-  ].join("\n");
+    `Kamu leksikografer Kamus Jual Beli (JB) daring Indonesia.`,
+    `Jelaskan istilah "${term}"${contextHint ? ` (konteks: ${contextHint})` : ""} dalam bahasa Indonesia yang jelas untuk pemula (2-3 kalimat, tanpa tanda em-dash atau bullet).`,
+    `Balas HANYA JSON valid tanpa markdown:`,
+    `{"term":"${term}","expansion":"kepanjangan singkat","type":"Istilah|Singkatan|Sebutan|Peringatan","category":"pilih salah satu: ${CATEGORIES.join(", ")}","risk":"Rendah|Sedang|Tinggi","meaning":"arti lengkap 2-3 kalimat","example":"contoh kalimat chat JB Indonesia"}`,
+  ].join(" ");
 }
 
 function parseAiDraft(rawText, term, providerName) {
@@ -59,38 +52,42 @@ function parseAiDraft(rawText, term, providerName) {
   };
 }
 
+async function fetchXrinaEndpoint(baseUrl, path, name, prompt) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const url = `${baseUrl}${path}?text=${encodeURIComponent(prompt)}`;
+    const res = await fetch(url, {
+      method: "GET",
+      headers: {
+        "Accept": "application/json",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+      },
+      signal: controller.signal,
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    const rawText =
+      (json && json.data && (json.data.response || json.data.result || json.data.text)) ||
+      (json && (json.result || json.response));
+    if (!rawText) throw new Error("Empty response");
+    const parsed = parseAiDraft(rawText, "", name);
+    if (!parsed) throw new Error("Invalid JSON draft");
+    return parsed;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function enrichWithXrina(term, contextHint) {
   const prompt = buildPrompt(term, contextHint);
   const baseUrl = (process.env.XRINA_BASE_URL || "https://apiii-xrina.my.id").replace(/\/+$/, "");
-  const endpoints = [
-    { path: "/ai/qwen", name: "xrina-qwen" },
-    { path: "/ai/openai", name: "xrina-openai" },
-    { path: "/ai/gpt", name: "xrina-gpt" },
-  ];
-
-  for (const ep of endpoints) {
-    try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 9000);
-      const url = `${baseUrl}${ep.path}?text=${encodeURIComponent(prompt)}`;
-      const res = await fetch(url, {
-        method: "GET",
-        headers: { Accept: "application/json" },
-        signal: controller.signal,
-      });
-      clearTimeout(timer);
-      if (!res.ok) continue;
-      const json = await res.json();
-      const rawText =
-        (json && json.data && (json.data.response || json.data.result || json.data.text)) ||
-        (json && (json.result || json.response));
-      if (!rawText) continue;
-      const parsed = parseAiDraft(rawText, term, ep.name);
-      if (parsed) return parsed;
-    } catch (_) {
-    }
-  }
-  return null;
+  const draft = await Promise.any([
+    fetchXrinaEndpoint(baseUrl, "/ai/gemini", "xrina-gemini", prompt),
+    fetchXrinaEndpoint(baseUrl, "/ai/gpt", "xrina-gpt", prompt),
+  ]);
+  if (draft && !draft.term) draft.term = clean(term);
+  return draft;
 }
 
 async function enrichWithGemini(term, contextHint) {
