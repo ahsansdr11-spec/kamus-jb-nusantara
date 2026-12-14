@@ -140,6 +140,7 @@
         fRisk.value = found.risk || "Rendah";
         fMeaning.value = found.meaning || "";
         fExample.value = found.example || "";
+        syncAdminSelects();
         btnSave.textContent = "Perbarui Entri Global";
         showFeedback(`Sedang mengedit entri "${found.term}".`, "info");
         fTerm.focus();
@@ -172,10 +173,13 @@
     });
   }
 
+  function syncAdminSelects() { [fType, fCat, fRisk].forEach((el) => { if (el && typeof el._ljbSync === 'function') el._ljbSync(); }); }
+
   function resetForm() {
     fId.value = "";
     form.reset();
     btnSave.textContent = "Simpan Permanen ke Kamus Global";
+    syncAdminSelects();
   }
 
   btnReset.addEventListener("click", () => {
@@ -215,6 +219,7 @@
       fRisk.value = d.risk || "Rendah";
       fMeaning.value = d.meaning || "";
       fExample.value = d.example || "";
+      syncAdminSelects();
 
       const srcLabel =
         d.provider && d.provider !== "smart-fallback"

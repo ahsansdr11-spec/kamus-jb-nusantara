@@ -42,7 +42,15 @@
         const k = makeKey(item);
         const itemId = String(item.id || "");
         if (!existing.has(k) && (!itemId || !existingIds.has(itemId))) {
-          window.KAMUS_JB_DATA.unshift(item);
+          const firstCh = String(item.term || "").trim().charAt(0).toUpperCase();
+          window.KAMUS_JB_DATA.unshift({
+            ...item,
+            letter: item.letter || (/[A-Z]/.test(firstCh) ? firstCh : "#"),
+            short_meaning: item.short_meaning || String(item.meaning || "").slice(0, 180),
+            etymology: item.etymology || `Ditambahkan admin ke kamus global (${item.expansion || item.term}).`,
+            safety_tip: item.safety_tip || (item.risk === "Tinggi" ? "Risiko tinggi: wajib verifikasi ketat dan gunakan rekber tepercaya." : "Pastikan detail kesepakatan tertulis jelas di chat sebelum transaksi."),
+            related: Array.isArray(item.related) ? item.related : [],
+          });
           existing.add(k);
           if (itemId) existingIds.add(itemId);
           added++;

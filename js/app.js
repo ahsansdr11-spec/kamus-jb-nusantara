@@ -1181,6 +1181,10 @@
   checkDeepLink();
 
   window.addEventListener("ljb:global-entries-loaded", () => {
+    rebuildIndexes();
+    renderAlphaBar();
+    renderCategorySidebar();
+    applyFiltersAndRender();
     if (typeof window.LJB_REFRESH_CUSTOM_TERMS === "function") {
       window.LJB_REFRESH_CUSTOM_TERMS();
     }
