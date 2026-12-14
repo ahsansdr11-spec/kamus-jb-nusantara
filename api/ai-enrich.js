@@ -26,6 +26,63 @@ function clean(s) {
     .trim();
 }
 
+async function enrichWithOpenAICompat(term, contextHint) {
+  const apiKey = process.env.AI_API_KEY || process.env.OPENAI_API_KEY;
+  if (!apiKey) return null;
+
+  const baseUrl = (process.env.AI_BASE_URL || "https://api.xingchiapi.com/v1").replace(/\/+$/, "");
+  const model = process.env.AI_MODEL || "gpt-4o-mini";
+
+  const prompt = [
+    `Kamu adalah leksikografer ahli dunia Jual Beli (JB) daring Indonesia (game, gadget, marketplace, rekber, hobi, jasa digital, otomotif, dan keamanan transaksi).`,
+    `Tugasmu: jelaskan istilah/singkatan/sebutan "${term}"${contextHint ? ` (konteks tambahan dari admin: ${contextHint})` : ""} untuk dimasukkan ke Kamus JB Indonesia.`,
+    `Aturan wajib:`,
+    `1. Balas HANYA dalam JSON valid tanpa markdown fence.`,
+    `2. Gunakan bahasa Indonesia yang sangat jelas, alami, mudah dipahami pemula, dan panjang penjelasan 2 sampai 3 kalimat (sekitar 220 sampai 380 karakter).`,
+    `3. DILARANG menggunakan tanda pisah panjang (em-dash) atau simbol bullet.`,
+    `4. Pilih "category" HANYA dari daftar ini: ${CATEGORIES.join(", ")}.`,
+    `5. Pilih "type" HANYA dari: Istilah, Singkatan, Sebutan, Peringatan.`,
+    `6. Pilih "risk" HANYA dari: Rendah, Sedang, Tinggi.`,
+    `Format JSON:`,
+    `{"term":"...","expansion":"kepanjangan atau padanan singkat","type":"Istilah","category":"...","risk":"Rendah","meaning":"...","example":"contoh kalimat chat JB Indonesia yang natural"}`,
+  ].join("\n");
+
+  const res = await fetch(`${baseUrl}/chat/completions`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({
+      model,
+      temperature: 0.35,
+      messages: [{ role: "user", content: prompt }],
+    }),
+  });
+  if (!res.ok) return null;
+  const data = await res.json();
+  const text =
+    data &&
+    data.choices &&
+    data.choices[0] &&
+    data.choices[0].message &&
+    data.choices[0].message.content;
+  if (!text) return null;
+
+  const cleanedJson = String(text).replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
+  const parsed = JSON.parse(cleanedJson);
+  return {
+    term: clean(parsed.term || term),
+    expansion: clean(parsed.expansion || term),
+    type: ["Istilah", "Singkatan", "Sebutan", "Peringatan"].includes(parsed.type) ? parsed.type : "Istilah",
+    category: CATEGORIES.includes(parsed.category) ? parsed.category : "Komunitas & Panggilan JB",
+    risk: ["Rendah", "Sedang", "Tinggi"].includes(parsed.risk) ? parsed.risk : "Rendah",
+    meaning: clean(parsed.meaning),
+    example: clean(parsed.example),
+    provider: `xingchi-ai (${model})`,
+  };
+}
+
 async function enrichWithGemini(term, contextHint) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return null;
@@ -44,7 +101,7 @@ async function enrichWithGemini(term, contextHint) {
     `{"term":"...","expansion":"kepanjangan atau padanan singkat","type":"Istilah","category":"...","risk":"Rendah","meaning":"...","example":"contoh kalimat chat JB Indonesia yang natural"}`,
   ].join("\n");
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const url = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$){encodeURIComponent(apiKey)}`;
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -130,7 +187,7 @@ async function enrichWithFallback(term, contextHint) {
 
   let wikiSummary = "";
   try {
-    const wikiUrl = `https://id.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(term)}`;
+    const wikiUrl = `[https://id.wikipedia.org/api/rest_v1/page/summary/$](https://id.wikipedia.org/api/rest_v1/page/summary/$){encodeURIComponent(term)}`;
     const r = await fetch(wikiUrl, { headers: { Accept: "application/json" } });
     if (r.ok) {
       const j = await r.json();
@@ -178,9 +235,16 @@ module.exports = async function handler(req, res) {
 
     let draft = null;
     try {
-      draft = await enrichWithGemini(term, contextHint);
+      draft = await enrichWithOpenAICompat(term, contextHint);
     } catch (_) {
       draft = null;
+    }
+    if (!draft) {
+      try {
+        draft = await enrichWithGemini(term, contextHint);
+      } catch (_) {
+        draft = null;
+      }
     }
     if (!draft) {
       draft = await enrichWithFallback(term, contextHint);
