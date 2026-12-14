@@ -26,18 +26,12 @@ function clean(s) {
     .trim();
 }
 
-async function enrichWithOpenAICompat(term, contextHint) {
-  const apiKey = process.env.AI_API_KEY || process.env.OPENAI_API_KEY;
-  if (!apiKey) return null;
-
-  const baseUrl = (process.env.AI_BASE_URL || "https://api.xingchiapi.com/v1").replace(/\/+$/, "");
-  const model = process.env.AI_MODEL || "gpt-4o-mini";
-
-  const prompt = [
+function buildPrompt(term, contextHint) {
+  return [
     `Kamu adalah leksikografer ahli dunia Jual Beli (JB) daring Indonesia (game, gadget, marketplace, rekber, hobi, jasa digital, otomotif, dan keamanan transaksi).`,
     `Tugasmu: jelaskan istilah/singkatan/sebutan "${term}"${contextHint ? ` (konteks tambahan dari admin: ${contextHint})` : ""} untuk dimasukkan ke Kamus JB Indonesia.`,
     `Aturan wajib:`,
-    `1. Balas HANYA dalam JSON valid tanpa markdown fence.`,
+    `1. Balas HANYA dalam JSON valid tanpa markdown fence atau kata pengantar.`,
     `2. Gunakan bahasa Indonesia yang sangat jelas, alami, mudah dipahami pemula, dan panjang penjelasan 2 sampai 3 kalimat (sekitar 220 sampai 380 karakter).`,
     `3. DILARANG menggunakan tanda pisah panjang (em-dash) atau simbol bullet.`,
     `4. Pilih "category" HANYA dari daftar ini: ${CATEGORIES.join(", ")}.`,
@@ -46,31 +40,13 @@ async function enrichWithOpenAICompat(term, contextHint) {
     `Format JSON:`,
     `{"term":"...","expansion":"kepanjangan atau padanan singkat","type":"Istilah","category":"...","risk":"Rendah","meaning":"...","example":"contoh kalimat chat JB Indonesia yang natural"}`,
   ].join("\n");
+}
 
-  const res = await fetch(`${baseUrl}/chat/completions`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model,
-      temperature: 0.35,
-      messages: [{ role: "user", content: prompt }],
-    }),
-  });
-  if (!res.ok) return null;
-  const data = await res.json();
-  const text =
-    data &&
-    data.choices &&
-    data.choices[0] &&
-    data.choices[0].message &&
-    data.choices[0].message.content;
-  if (!text) return null;
-
-  const cleanedJson = String(text).replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
-  const parsed = JSON.parse(cleanedJson);
+function parseAiDraft(rawText, term, providerName) {
+  const match = String(rawText || "").match(/\{[\s\S]*\}/);
+  if (!match) return null;
+  const parsed = JSON.parse(match[0]);
+  if (!parsed || !parsed.meaning) return null;
   return {
     term: clean(parsed.term || term),
     expansion: clean(parsed.expansion || term),
@@ -79,29 +55,50 @@ async function enrichWithOpenAICompat(term, contextHint) {
     risk: ["Rendah", "Sedang", "Tinggi"].includes(parsed.risk) ? parsed.risk : "Rendah",
     meaning: clean(parsed.meaning),
     example: clean(parsed.example),
-    provider: `xingchi-ai (${model})`,
+    provider: providerName,
   };
+}
+
+async function enrichWithXrina(term, contextHint) {
+  const prompt = buildPrompt(term, contextHint);
+  const baseUrl = (process.env.XRINA_BASE_URL || "https://apiii-xrina.my.id").replace(/\/+$/, "");
+  const endpoints = [
+    { path: "/ai/qwen", name: "xrina-qwen" },
+    { path: "/ai/openai", name: "xrina-openai" },
+    { path: "/ai/gpt", name: "xrina-gpt" },
+  ];
+
+  for (const ep of endpoints) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 9000);
+      const url = `${baseUrl}${ep.path}?text=${encodeURIComponent(prompt)}`;
+      const res = await fetch(url, {
+        method: "GET",
+        headers: { Accept: "application/json" },
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      if (!res.ok) continue;
+      const json = await res.json();
+      const rawText =
+        (json && json.data && (json.data.response || json.data.result || json.data.text)) ||
+        (json && (json.result || json.response));
+      if (!rawText) continue;
+      const parsed = parseAiDraft(rawText, term, ep.name);
+      if (parsed) return parsed;
+    } catch (_) {
+    }
+  }
+  return null;
 }
 
 async function enrichWithGemini(term, contextHint) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return null;
 
-  const prompt = [
-    `Kamu adalah leksikografer ahli dunia Jual Beli (JB) daring Indonesia (game, gadget, marketplace, rekber, hobi, jasa digital, otomotif, dan keamanan transaksi).`,
-    `Tugasmu: jelaskan istilah/singkatan/sebutan "${term}"${contextHint ? ` (konteks tambahan dari admin: ${contextHint})` : ""} untuk dimasukkan ke Kamus JB Indonesia.`,
-    `Aturan wajib:`,
-    `1. Balas HANYA dalam JSON valid tanpa markdown fence.`,
-    `2. Gunakan bahasa Indonesia yang sangat jelas, alami, mudah dipahami pemula, dan panjang penjelasan 2 sampai 3 kalimat (sekitar 220 sampai 380 karakter).`,
-    `3. DILARANG menggunakan tanda pisah panjang (em-dash) atau simbol bullet.`,
-    `4. Pilih "category" HANYA dari daftar ini: ${CATEGORIES.join(", ")}.`,
-    `5. Pilih "type" HANYA dari: Istilah, Singkatan, Sebutan, Peringatan.`,
-    `6. Pilih "risk" HANYA dari: Rendah, Sedang, Tinggi.`,
-    `Format JSON:`,
-    `{"term":"...","expansion":"kepanjangan atau padanan singkat","type":"Istilah","category":"...","risk":"Rendah","meaning":"...","example":"contoh kalimat chat JB Indonesia yang natural"}`,
-  ].join("\n");
-
-  const url = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$){encodeURIComponent(apiKey)}`;
+  const prompt = buildPrompt(term, contextHint);
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -124,19 +121,7 @@ async function enrichWithGemini(term, contextHint) {
     data.candidates[0].content.parts[0] &&
     data.candidates[0].content.parts[0].text;
   if (!text) return null;
-
-  const cleanedJson = text.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
-  const parsed = JSON.parse(cleanedJson);
-  return {
-    term: clean(parsed.term || term),
-    expansion: clean(parsed.expansion || term),
-    type: ["Istilah", "Singkatan", "Sebutan", "Peringatan"].includes(parsed.type) ? parsed.type : "Istilah",
-    category: CATEGORIES.includes(parsed.category) ? parsed.category : "Komunitas & Panggilan JB",
-    risk: ["Rendah", "Sedang", "Tinggi"].includes(parsed.risk) ? parsed.risk : "Rendah",
-    meaning: clean(parsed.meaning),
-    example: clean(parsed.example),
-    provider: "gemini-ai",
-  };
+  return parseAiDraft(text, term, "gemini-ai");
 }
 
 function guessCategoryAndRisk(term, hint) {
@@ -187,7 +172,7 @@ async function enrichWithFallback(term, contextHint) {
 
   let wikiSummary = "";
   try {
-    const wikiUrl = `[https://id.wikipedia.org/api/rest_v1/page/summary/$](https://id.wikipedia.org/api/rest_v1/page/summary/$){encodeURIComponent(term)}`;
+    const wikiUrl = `https://id.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(term)}`;
     const r = await fetch(wikiUrl, { headers: { Accept: "application/json" } });
     if (r.ok) {
       const j = await r.json();
@@ -235,7 +220,7 @@ module.exports = async function handler(req, res) {
 
     let draft = null;
     try {
-      draft = await enrichWithOpenAICompat(term, contextHint);
+      draft = await enrichWithXrina(term, contextHint);
     } catch (_) {
       draft = null;
     }
