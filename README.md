@@ -1,48 +1,9 @@
-# Leksikon JB Nusantara (v3 — Final)
+# Leksikon JB Nusantara (v4)
 
-Kamus interaktif istilah, singkatan, sebutan, dan peringatan keamanan dunia Jual Beli (JB) Indonesia — dilengkapi **2.002 entri terkurasi**, antarmuka **Liquid Glass optik** di atas latar **gradient biru-putih bergerak**, **Analisis Chat dengan Normalisasi Singkatan Sehari-hari**, dan **12 alat bantu JB siap pakai** yang berjalan 100% statis (tanpa backend, langsung jalan di browser PC/HP atau GitHub Pages).
+Kamus interaktif istilah, singkatan, sebutan, dan peringatan keamanan dunia Jual Beli (JB) Indonesia dengan **2.121 entri terkurasi**, antarmuka **Liquid Glass optik** di atas latar **gradient biru putih bergerak** yang ringan 60fps, **Analisis Chat dengan 762+ Normalisasi Singkatan Sehari-hari**, dan **12 alat bantu transaksi JB** yang berjalan 100% statis tanpa backend.
 
-## Sorotan Pembaruan v3
-- **2.002 Entri Terkurasi (14 Kategori)**: Mencakup JB game (MLBB, FF, Genshin, Valorant, Roblox, Steam/CS2, HSR, WuWa, ZZZ, CoC, Growtopia, eFootball), gadget/PC/kamera/audio, sneakers/thrifting, parfum/emas/jam, konveksi/DTF/UMKM/forwarder impor, otomotif/properti/KPR, jasa kreatif/SaaS, hingga modus penipuan mutakhir (*Quishing*, kurir APK, struk AI, *mule account*, *fake MM*, *bid runner*).
-- **Latar Gradient Biru-Putih Bergerak & Liquid Glass Optik**: Latar *ambient mesh* biru kobalt–biru langit–putih yang bergerak halus di balik panel **Liquid Glass** (bukan *frosted glass* buram) dengan refraksi tepi SVG, *specular rim*, dan kilau mengikuti kursor.
-- **Analisis Chat Pintar (Normalisasi Singkatan Sehari-hari)**: Otomatis menerjemahkan chat penuh singkatan sehari-hari (`ak`, `mw`, `kmu`, `gk`, `yg`, `tp`, `mhl2`, `brg2`, `450k`, dsb.) menjadi **kalimat utuh tanpa singkatan**, terpisah sepenuhnya dari korpus kamus JB (tidak mencemari 2.002 entri kamus), plus skor keamanan Anti-Scam dan opsi perluasan istilah JB.
-- **5 Alat Bantu Baru (Total 12 Alat JB)**:
-  1. **Generator Nota / Kwitansi Digital JB** (pratinjau langsung + ekspor **PNG** via Canvas 2D + salin teks)
-  2. **Simulasi Margin & Laba Marketplace** (hitung potongan Shopee/Tokopedia/TikTok/Affiliate, Laba Bersih, Margin %, ROI %, dan Harga BEP)
-  3. **Pelacak & Countdown Garansi Personal** (simpan masa garansi HP/akun/gadget lokal dengan hitung mundur hari otomatis)
-  4. **Pembuat Price List / Katalog Lapak** (format teks rapi siap tempel ke WhatsApp, Telegram, atau Instagram)
-  5. **Kamus Saku Kustom** (tambah istilah JB lokal/komunitas sendiri yang langsung tergabung ke pencarian utama)
-  *(Ditambah 7 alat v2: Kalkulator Rekber, Generator Template Chat & Akad, Detektor Red Flag & Green Flag, Checklist Unboxing & Cek Akun, Pembanding Istilah, Kartu Flashcard 3D, dan Statistik Korpus.)*
-
-## Struktur Folder
-```
-kamus-jb-nusantara/
-├── index.html
-├── assets/
-│   ├── logo.png
-│   ├── logo-mark.png
-│   └── favicon.png
-├── css/
-│   ├── tokens.css
-│   ├── base.css
-│   ├── app.css
-│   └── liquid-glass.css
-├── js/
-│   ├── storage.js
-│   ├── slang-normalizer.js
-│   ├── decoder.js
-│   ├── quiz.js
-│   ├── tools.js
-│   ├── tools-v3.js
-│   └── app.js
-└── data/
-    ├── kamus-jb-data.js
-    └── kamus-jb-data.json
-```
-
-## Cara Menjalankan Lokal
-Cukup buka `index.html` di browser, atau jalankan server statis sederhana:
-```bash
-python3 -m http.server 8080
-```
-Lalu buka `http://localhost:8080`.
+## Pembaruan Utama v4
+- **Perbaikan Bug Tumpukan Dropdown Pencarian**: Daftar saran pencarian otomatis (`.suggest-list`) kini melayang bersih di atas chip cepat, indeks alfabet, dan tombol filter pada layar HP maupun desktop.
+- **Ekspansi Korpus ke 2.121 Entri (14 Bidang)**: Menambahkan ratusan kosakata harian JB yang sebelumnya belum ada seperti `Add`, `Add Dana`, `Tele`, `Noktel`, `Nokwa`, `Wawa`, `WA`, `No`, `PC`, `PM`, `DM`, `VC`, `VN`, `SS`, `SR`, `Pap`, `Oren`, `Ijo`, `Tokped`, `QRIS`, `BI-FAST`, `Ex Inter`, `IMEI Aman`, `iCloud Clean`, `No Minus`, `Batangan`, `Top Up Legal`, `Jasa Gendong`, `Pajak Hidup`, `STNK Only`, `Preloved`, dan `Blind Box`.
+- **Normalizer Chat 762+ Singkatan Harian + Imbuhan Otomatis**: Mendeteksi `mn`, `dmn`, `kmn`, `gmn`, `knp`, `kpn`, `brp`, `ktm`, `hrgny`, `mhl2`, dan ratusan singkatan harian lainnya secara otomatis menjadi kalimat bersih tanpa mencemari isi kamus utama JB.
+- **Optimasi Performa & Pembersihan Teks**: Menghapus blur filter berat per-frame pada latar gradient mesh agar mulus di HP, serta membersihkan seluruh tanda pisah em-dash dan titik bullet berlebihan agar tampilan terasa lebih alami.

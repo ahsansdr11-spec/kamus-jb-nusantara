@@ -1,4 +1,4 @@
-/* Leksikon JB Nusantara V3 — Main Application Controller + Chat Normalizer + 5 New Tools + Bug Fixes */
+/* Leksikon JB Nusantara V4, Main Application Controller + Chat Normalizer + 5 New Tools + Bug Fixes */
 (function () {
   "use strict";
 
@@ -8,7 +8,7 @@
   const Decoder = window.JBDecoder;
   const Quiz = window.JBQuiz;
   const Tools = window.JBTools;
-  const ToolsV3 = window.JBToolsV3;
+  const ToolsV4 = window.JBToolsV4;
 
   const PAGE_SIZE = 36;
   const POPULAR_QUICK = ["Rekber", "Monsep", "No Afgan", "Quishing", "Nokos", "Ex Mining", "BNIB", "Sablon DTF"];
@@ -40,7 +40,7 @@
   };
 
   function rebuildIndexes() {
-    const custom = ToolsV3 ? ToolsV3.loadCustomTerms() : [];
+    const custom = ToolsV4 ? ToolsV4.loadCustomTerms() : [];
     DATA = [...custom, ...BASE_DATA];
     byId = new Map();
     byTermLower = new Map();
@@ -64,7 +64,7 @@
     if (decNumEl) decNumEl.textContent = totalFormatted;
     const footEl = document.getElementById("footer-copy");
     if (footEl) {
-      footEl.textContent = `Leksikon JB Nusantara V3 — ${totalFormatted} entri terkurasi untuk transaksi jual beli daring yang lebih cerdas dan aman.`;
+      footEl.textContent = `Leksikon JB Nusantara V4, ${totalFormatted} entri terkurasi untuk transaksi jual beli daring yang lebih cerdas dan aman.`;
     }
   }
 
@@ -375,7 +375,7 @@
         <div class="entry-head">
           <div class="entry-title-group">
             <h3 class="entry-lemma">${highlightMatch(entry.term, query)}</h3>
-            ${showExp ? `<span class="entry-exp">— ${highlightMatch(entry.expansion, query)}</span>` : ""}
+            ${showExp ? `<span class="entry-exp">,  ${highlightMatch(entry.expansion, query)}</span>` : ""}
           </div>
           <div class="entry-actions">
             <button type="button" class="bm-btn" data-bm-id="${entry.id}" aria-pressed="${saved}">${saved ? "Tersimpan" : "Simpan"}</button>
@@ -553,7 +553,7 @@
     els.drawerExpansion.textContent =
       entry.expansion && entry.expansion.toLowerCase() !== entry.term.toLowerCase()
         ? entry.expansion
-        : `${entry.type} • ${entry.category}`;
+        : `${entry.type} | ${entry.category}`;
 
     els.drawerTags.innerHTML = `
       <span class="tag tag-cat">${escapeHtml(entry.category)}</span>
@@ -679,7 +679,7 @@
     if (copyCleanBtn) {
       copyCleanBtn.addEventListener("click", () => {
         const txt = $("#clean-sentence-text").textContent;
-        if (txt) ToolsV3.safeCopy(txt, showToast, "Kalimat bersih tanpa singkatan disalin");
+        if (txt) ToolsV4.safeCopy(txt, showToast, "Kalimat bersih tanpa singkatan disalin");
       });
     }
   }
@@ -831,7 +831,7 @@
     quizState.current = q;
     quizState.answered = false;
 
-    $("#quiz-cat-badge").textContent = `${q.target.category} • ${q.target.type}`;
+    $("#quiz-cat-badge").textContent = `${q.target.category} | ${q.target.type}`;
     $("#quiz-term").textContent = q.target.term;
     $("#quiz-hint").textContent =
       q.target.expansion.toLowerCase() !== q.target.term.toLowerCase()
@@ -1101,13 +1101,13 @@
       if (!state.activeEntry) return;
       const e = state.activeEntry;
       const txt = `${e.term} (${e.expansion})\nArti: ${e.meaning}\nContoh: "${e.example}"\nCatatan: ${e.safety_tip}`;
-      ToolsV3.safeCopy(txt, showToast, "Arti istilah disalin ke clipboard");
+      ToolsV4.safeCopy(txt, showToast, "Arti istilah disalin ke clipboard");
     });
 
     els.drawerShareBtn.addEventListener("click", () => {
       if (!state.activeEntry) return;
       const url = `${location.origin}${location.pathname}#istilah/${state.activeEntry.slug}`;
-      ToolsV3.safeCopy(url, showToast, "Link langsung istilah berhasil disalin");
+      ToolsV4.safeCopy(url, showToast, "Link langsung istilah berhasil disalin");
     });
 
     els.drawerSpeakBtn.addEventListener("click", () => {
@@ -1150,7 +1150,7 @@
   initDecoderTab();
   initEvents();
 
-  // Initialize V2 + V3 Tools
+  // Initialize V2 + V4 Tools
   Tools.initLiquidGlassMotion();
   Tools.initCalculators();
   Tools.initTemplateGenerator(showToast);
@@ -1165,12 +1165,12 @@
   });
   Tools.initFlashcards(DATA);
 
-  // 5 Brand-new V3 Features
-  ToolsV3.initReceiptGenerator(showToast);
-  ToolsV3.initMarginCalculator();
-  ToolsV3.initWarrantyTracker(showToast);
-  ToolsV3.initPriceListBuilder(showToast);
-  ToolsV3.initCustomTermsManager(() => {
+  // 5 Brand-new V4 Features
+  ToolsV4.initReceiptGenerator(showToast);
+  ToolsV4.initMarginCalculator();
+  ToolsV4.initWarrantyTracker(showToast);
+  ToolsV4.initPriceListBuilder(showToast);
+  ToolsV4.initCustomTermsManager(() => {
     rebuildIndexes();
     renderAlphaBar();
     renderCategorySidebar();

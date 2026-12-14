@@ -1,206 +1,326 @@
-/* Leksikon JB Nusantara V3 — Kamus Normalisasi Singkatan Chat Harian Indonesia (460+ Entri)
- * PENTING: File ini KHUSUS dipakai oleh fitur Analisis Chat untuk menulis ulang kalimat chat
- * menjadi bahasa Indonesia yang bersih & utuh tanpa singkatan, dan TIDAK dimasukkan ke Kamus JB utama.
+/**
+ * Leksikon JB Nusantara, Normalizer Singkatan Chat Sehari-hari (V4 Exhaustive)
+ * Terpisah 100% dari korpus Kamus JB (kamus-jb-data.js) agar kamus JB tetap murni,
+ * sementara fitur Analisis Chat mampu mengubah ratusan singkatan chat sehari-hari
+ * (ak, mw, kmu, mn, dmn, gmn, gk, yg, hrgny, mhl2, dll.) menjadi kalimat bersih otomatis.
  */
 (function () {
   "use strict";
 
-  // Peta lengkap singkatan chat harian, typo umum, & bahasa pesan singkat Indonesia
   const CHAT_ABBREV_MAP = {
-    // Kata ganti orang & sapaan
-    ak: "aku", aq: "aku", aqw: "aku", gw: "aku", gue: "aku", gwe: "aku", w: "aku", sy: "saya", sya: "saya",
-    kmu: "kamu", km: "kamu", kmuu: "kamu", lu: "kamu", lo: "kamu", loe: "kamu", u: "kamu", uuu: "kamu",
-    anda: "Anda", dy: "dia", dya: "dia", mrk: "mereka", mrka: "mereka", kt: "kita", kta: "kita",
-    kami: "kami", org: "orang", orng: "orang", orgnya: "orangnya",
-    kk: "kakak", ka: "kakak", kak: "kakak", bg: "bang", bng: "bang", abg: "abang",
-    ms: "mas", mb: "mbak", mba: "mbak", mbk: "mbak", gn: "juragan", gan: "juragan",
-    sis: "kakak", sist: "kakak", bro: "bro", bre: "bro", cuy: "teman",
-    min: "admin", adm: "admin", mimin: "admin", om: "om", pak: "bapak", bpk: "bapak", bu: "ibu",
+    // Kata ganti & sapaan
+    ak: "aku", akuu: "aku", aq: "aku", aqw: "aku", q: "aku",
+    gw: "aku", gue: "aku", gua: "aku", gwe: "aku", w: "aku", ane: "saya",
+    sy: "saya", sya: "saya", saya: "saya",
+    km: "kamu", kmu: "kamu", kamu: "kamu", qm: "kamu", qmu: "kamu",
+    lu: "kamu", lo: "kamu", loe: "kamu", elu: "kamu", u: "kamu", ente: "kamu",
+    dy: "dia", dya: "dia", doi: "dia",
+    mrk: "mereka", mrka: "mereka", mreka: "mereka",
+    kt: "kita", kta: "kita", kmi: "kami",
+    kk: "kakak", kaka: "kakak", kak: "kak",
+    bg: "bang", bng: "bang", abg: "abang", ngab: "bang",
+    mb: "mbak", mba: "mbak", ms: "mas",
+    org: "orang", orng: "orang",
+    tmn: "teman", tmen: "teman", temen: "teman",
+    shbt: "sahabat", klrg: "keluarga", ortu: "orang tua",
+    ank: "anak", adk: "adik", ade: "adik",
 
-    // Kata kerja & modalitas harian
-    mw: "mau", mo: "mau", mauu: "mau", pengen: "ingin", pgn: "ingin", pngn: "ingin",
-    bs: "bisa", bsa: "bisa", bisaa: "bisa", gbs: "tidak bisa", gabisa: "tidak bisa", gkbs: "tidak bisa",
-    sdh: "sudah", udh: "sudah", udah: "sudah", dh: "sudah", dah: "sudah", sdhla: "sudahlah",
-    blm: "belum", blom: "belum", blum: "belum", lom: "belum", blon: "belum",
-    lg: "lagi", lgi: "lagi", sdg: "sedang", sdng: "sedang",
-    jd: "jadi", jdi: "jadi", gjd: "tidak jadi", gajadi: "tidak jadi", gkjadi: "tidak jadi",
-    hrs: "harus", hrus: "harus", mst: "mesti", wjb: "wajib",
-    blh: "boleh", bolehla: "bolehlah", bkl: "bakal", bkal: "bakal", akn: "akan",
-    dtg: "datang", dtng: "datang", plg: "pulang", prg: "pergi", prgi: "pergi", jln: "jalan",
-    krm: "kirim", krmn: "kiriman", dkrm: "dikirim", ngrm: "mengirim",
-    trm: "terima", trma: "terima", trima: "terima", dtrm: "diterima",
-    byr: "bayar", byar: "bayar", dbyr: "dibayar", mbyr: "membayar",
-    bli: "beli", blii: "beli", dbli: "dibeli", mbli: "membeli",
-    jl: "jual", jlnan: "jualan", djl: "dijual", mjl: "menjual",
-    pke: "pakai", pk: "pakai", pake: "pakai", pakek: "pakai", dpke: "dipakai",
-    bwa: "bawa", bwk: "bawa", dbwa: "dibawa",
-    liat: "lihat", lht: "lihat", lihatt: "lihat", dliat: "dilihat", ngliat: "melihat",
-    cb: "coba", cba: "coba", nyoba: "mencoba", dcb: "dicoba",
-    tny: "tanya", tnya: "tanya", nanya: "bertanya", dtny: "ditanya",
-    jwb: "jawab", jwab: "jawab", djwb: "dijawab", bls: "balas", dbls: "dibalas",
-    ksh: "kasih", ksi: "kasih", kasi: "kasih", dksh: "dikasih", ngasih: "memberi",
-    mnt: "minta", mnta: "minta", dminta: "diminta",
-    bth: "butuh", btuh: "butuh", pny: "punya", pnya: "punya", punyaa: "punya",
-    dpt: "dapat", dpat: "dapat", dpet: "dapat", dptkan: "dapatkan",
-    tw: "tahu", tau: "tahu", tauu: "tahu", gtw: "tidak tahu", gatau: "tidak tahu", gktau: "tidak tahu",
-    ingt: "ingat", inget: "ingat", lp: "lupa", lpa: "lupa",
-    prcy: "percaya", prcya: "percaya", tkt: "takut", tkut: "takut", ykn: "yakin",
-    bntu: "bantu", bntuin: "bantu", tlg: "tolong", tlng: "tolong", tlong: "tolong",
-    tggu: "tunggu", tgu: "tunggu", tgg: "tunggu", nunggu: "menunggu",
-    bka: "buka", bka2: "buka-buka", ttp: "tutup",
-    gnt: "ganti", gnti: "ganti", dgnti: "diganti",
-    tkr: "tukar", tuker: "tukar", tmbh: "tambah", tmbah: "tambah", nambah: "menambah",
-    krg: "kurang", krng: "kurang", kurangi: "kurangi",
-    btl: "batal", btal: "batal", cncl: "batal", cancel: "batal",
-    ck: "cek", ckk: "cek", ngecek: "mengecek", dcek: "dicek",
-    pndh: "pindah", pndah: "pindah", msuk: "masuk", msk: "masuk", klr: "keluar", kluar: "keluar",
-    smpe: "sampai", smpai: "sampai", nyampe: "sampai", sampe: "sampai",
-    mulai: "mulai", mli: "mulai", sls: "selesai", slsai: "selesai", kelar: "selesai", beres: "selesai",
-    bikin: "buat", bknkan: "buatkan", bt: "buat", buat: "buat",
-    simpen: "simpan", smpn: "simpan", dsimpan: "disimpan",
-    hps: "hapus", hpus: "hapus", dhps: "dihapus",
-    baca: "baca", bc: "baca", tulis: "tulis", tls: "tulis", ktk: "ketik",
-    dgr: "dengar", dngr: "dengar", blg: "bilang", blng: "bilang", ngomong: "berbicara", ngmg: "berbicara",
-    kbr: "kabar", kbri: "kabari", kbrin: "kabari", hub: "hubungi",
-    cari: "cari", cri: "cari", nyari: "mencari", ktmu: "ketemu", ktm: "ketemu",
-    pke: "pakai", bngkus: "bungkus", angkut: "beli sekarang",
+    // Kata tanya (termasuk mn, dmn, kmn, gmn, knp, kpn, brp, sp, ap)
+    mn: "mana", mna: "mana",
+    dmn: "di mana", dmna: "di mana", dimn: "di mana", dimna: "di mana",
+    kmn: "ke mana", kmna: "ke mana", kemn: "ke mana", kemna: "ke mana",
+    drmn: "dari mana", drmna: "dari mana", drimn: "dari mana",
+    gmn: "bagaimana", gmna: "bagaimana", gimn: "bagaimana", gimna: "bagaimana", gimana: "bagaimana", bgmn: "bagaimana", bgmna: "bagaimana",
+    knp: "kenapa", knpa: "kenapa", knapa: "kenapa", napa: "kenapa", np: "kenapa", npa: "kenapa", mngp: "mengapa",
+    kpn: "kapan", kpan: "kapan", kapn: "kapan",
+    brp: "berapa", brpa: "berapa", brapa: "berapa", brap: "berapa",
+    sp: "siapa", spa: "siapa", sapa: "siapa",
+    ap: "apa", apa: "apa", apaan: "apa", apn: "apa",
+    yg: "yang", yag: "yang", yng: "yang",
 
-    // Negasi, konjungsi, preposisi, kata tanya
-    gk: "tidak", ga: "tidak", gak: "tidak", g: "tidak", tdk: "tidak", tak: "tidak",
-    ngga: "tidak", nggak: "tidak", kagak: "tidak", ndak: "tidak", engga: "tidak", enggak: "tidak",
-    bkn: "bukan", bukan: "bukan", jgn: "jangan", jngn: "jangan", jgn2: "jangan-jangan",
-    yg: "yang", ygg: "yang", dg: "dengan", dgn: "dengan", dngn: "dengan",
-    utk: "untuk", untk: "untuk", bwt: "buat", sm: "sama", sma: "sama",
-    tp: "tapi", tpi: "tapi", ttp: "tetap", ttpi: "tetapi",
-    krn: "karena", krna: "karena", karna: "karena", soalnya: "karena", slnya: "karena",
-    jg: "juga", jga: "juga", kl: "kalau", klo: "kalau", klu: "kalau", klw: "kalau", kalo: "kalau",
-    dr: "dari", dri: "dari", drpd: "daripada", pd: "pada", pda: "pada",
-    dlm: "dalam", dlmnya: "dalamnya", ttg: "tentang", tntg: "tentang",
-    shg: "sehingga", sbg: "sebagai", sbgi: "sebagai", sprt: "seperti", spt: "seperti",
-    kyk: "seperti", ky: "seperti", kya: "seperti", kayak: "seperti", kek: "seperti",
-    atw: "atau", ato: "atau", atau: "atau", dn: "dan", d: "di", k: "ke",
-    tsb: "tersebut", dll: "dan lain-lain", dsb: "dan sebagainya", dst: "dan seterusnya",
-    gmn: "bagaimana", gmna: "bagaimana", gimana: "bagaimana", bgmn: "bagaimana",
-    knp: "kenapa", knpa: "kenapa", npa: "kenapa", ngapa: "kenapa",
-    dmn: "di mana", dmna: "di mana", kmn: "ke mana", kmna: "ke mana", drmn: "dari mana",
-    kpn: "kapan", kpan: "kapan", brp: "berapa", brpa: "berapa", brapa: "berapa",
-    sp: "siapa", spa: "siapa", sapa: "siapa", ap: "apa", apa: "apa", apaan: "apa", apkh: "apakah",
-    emg: "memang", emng: "memang", mmg: "memang", mang: "memang",
-    aja: "saja", aj: "saja", ajh: "saja", ae: "saja", doang: "saja", dng: "saja",
-    dong: "dong", dng: "dong", sih: "sih", kok: "kok", deh: "deh", nih: "ini", ni: "ini", tu: "itu", tuh: "itu",
-    sini: "sini", sn: "sana", sna: "sana", situ: "situ",
+    // Negasi & penegasan
+    ga: "tidak", gk: "tidak", gak: "tidak", g: "tidak",
+    ngga: "tidak", nggak: "tidak", nga: "tidak", ngak: "tidak",
+    engga: "tidak", enggak: "tidak", enggaak: "tidak",
+    tdk: "tidak", tk: "tidak", tak: "tidak",
+    ndak: "tidak", nda: "tidak", gakusah: "tidak usah", gausah: "tidak usah",
+    kga: "tidak", kgk: "tidak", kagak: "tidak", kaga: "tidak",
+    gada: "tidak ada", gda: "tidak ada", gaada: "tidak ada", gakada: "tidak ada", nggada: "tidak ada", tdakada: "tidak ada",
+    gpp: "tidak apa-apa", gpapa: "tidak apa-apa", gapapa: "tidak apa-apa", gppkok: "tidak apa-apa kok",
+    gjadi: "tidak jadi", gajadi: "tidak jadi", gkjadi: "tidak jadi",
+    gtau: "tidak tahu", gktau: "tidak tahu", gatau: "tidak tahu", gtw: "tidak tahu", gktw: "tidak tahu",
+    gbisa: "tidak bisa", gkbisa: "tidak bisa", gabisa: "tidak bisa", gbs: "tidak bisa", gkbs: "tidak bisa",
+    gmau: "tidak mau", gkmau: "tidak mau", gamau: "tidak mau", gmw: "tidak mau", gkmw: "tidak mau",
+    bkn: "bukan", bkan: "bukan", bukn: "bukan",
+    jgn: "jangan", jngn: "jangan", jng: "jangan", jgan: "jangan",
+    emg: "memang", emng: "memang", emang: "memang", mmg: "memang", mmng: "memang",
+    iy: "iya", iyaa: "iya", y: "ya", yoi: "iya", yup: "iya", yups: "iya", hooh: "iya", heem: "iya",
+    ywd: "ya sudah", ywdh: "ya sudah", ydh: "ya sudah", yaudah: "ya sudah", ysdh: "ya sudah",
+    oke: "oke", ok: "oke", okee: "oke", okey: "oke", sip: "siap", sipp: "siap", siap: "siap",
 
-    // Kata keterangan waktu, jumlah & sifat
-    skrg: "sekarang", skg: "sekarang", skrang: "sekarang", skrng: "sekarang",
-    bsk: "besok", bsok: "besok", kmrn: "kemarin", kmrin: "kemarin", lusa: "lusa",
-    ntr: "nanti", ntar: "nanti", tar: "nanti", nnti: "nanti", td: "tadi", tdi: "tadi",
-    dl: "dulu", dlu: "dulu", duluu: "dulu", bntr: "sebentar", bntar: "sebentar", sbntr: "sebentar",
-    cpt: "cepat", cepet: "cepat", cpet: "cepat", lma: "lama", lmaa: "lama",
-    msh: "masih", msih: "masih", prnh: "pernah", prnah: "pernah",
-    slalu: "selalu", sllu: "selalu", srg: "sering", srng: "sering",
-    kdng: "kadang", kdg: "kadang", kdg2: "kadang-kadang", jrg: "jarang", jrng: "jarang",
-    bgt: "banget", bngt: "banget", bgtz: "banget", bner: "benar", bnr: "benar", bener: "benar",
-    beneran: "sungguh", bnran: "sungguh", slh: "salah",
-    bnyk: "banyak", byk: "banyak", bnyak: "banyak", sdkt: "sedikit", dikit: "sedikit", dkt: "dekat",
-    ckp: "cukup", ckup: "cukup", lbh: "lebih", lbih: "lebih", plng: "paling",
-    smua: "semua", smw: "semua", smwa: "semua", stiap: "setiap", tiap: "setiap",
-    bbrp: "beberapa", sgl: "segala", sndri: "sendiri", sndiri: "sendiri", brg2: "bersama-sama",
-    lsg: "langsung", lgsg: "langsung", lngsg: "langsung", lgsung: "langsung",
-    bgs: "bagus", bgus: "bagus", mntp: "mantap", mantul: "mantap betul",
-    jlk: "jelek", mrh: "murah", mrah: "murah", mhl: "mahal", mhal: "mahal",
-    bru: "baru", kcl: "kecil", bsr: "besar", pjg: "panjang", pnjng: "panjang", pndk: "pendek",
-    tgi: "tinggi", tnggi: "tinggi", rndh: "rendah",
-    pnh: "penuh", pnuh: "penuh", ksg: "kosong", ksng: "kosong",
-    amn: "aman", rsk: "rusak", mls: "mulus", ori: "asli", aslii: "asli",
-    srs: "serius", srius: "serius", brcnda: "bercanda", cnda: "bercanda",
-    fiks: "pasti", fix: "pasti", pst: "pasti", psti: "pasti", mgkn: "mungkin", mngkn: "mungkin",
-    kurng: "kurang", pas: "pas", cocok: "cocok", cck: "cocok", sreg: "cocok",
-    jls: "jelas", lngkp: "lengkap", lgkp: "lengkap", rpi: "rapi", brsh: "bersih",
-    pns: "panas", dngn: "dingin", berat: "berat", brt: "berat", rgn: "ringan",
-    gmpg: "gampang", gmpng: "gampang", mdh: "mudah", ssh: "susah", ribet: "rumit", rbt: "rumit",
-    pntg: "penting", pntng: "penting", drrt: "darurat", bgtu: "begitu", bgt: "banget", gtu: "begitu", gt: "begitu", gni: "begini", gn: "begini",
+    // Kata hubung, preposisi & keterangan umum
+    tp: "tapi", tpi: "tapi", ttpi: "tetapi",
+    kl: "kalau", klo: "kalau", klu: "kalau", klw: "kalau", kalo: "kalau", klau: "kalau",
+    jd: "jadi", jdi: "jadi", jdny: "jadinya", jdinya: "jadinya",
+    jg: "juga", jga: "juga", jg2: "juga",
+    sm: "sama", sma: "sama", ama: "sama",
+    smua: "semua", smw: "semua", smwa: "semua", smuanya: "semuanya",
+    dg: "dengan", dgn: "dengan", dngn: "dengan",
+    utk: "untuk", untk: "untuk", bwt: "buat", bt: "buat",
+    krn: "karena", krna: "karena", karna: "karena", soalny: "soalnya",
+    dr: "dari", dri: "dari", drpd: "daripada", drpda: "daripada",
+    dlm: "dalam", dlmny: "dalamnya",
+    sblm: "sebelum", sblmny: "sebelumnya",
+    stlh: "setelah", ssdh: "sesudah", hbs: "habis", abis: "habis",
+    atw: "atau", ato: "atau",
+    pd: "pada", pdhl: "padahal", pdhal: "padahal",
+    spya: "supaya", spy: "supaya", biar: "biar", agr: "agar",
+    cm: "cuma", cma: "cuma", cman: "cuma", cmn: "cuma", hny: "hanya", hnya: "hanya",
+    aj: "saja", aja: "saja", aje: "saja", ae: "saja", sj: "saja", sja: "saja", doang: "saja",
+    bgt: "banget", bgtt: "banget", bngt: "banget", bgtz: "banget", bngtt: "banget", bgtu: "begitu",
+    sgt: "sangat", sngt: "sangat", bnr: "benar", bner: "benar", bener: "benar", bneran: "benaran", beneran: "benaran",
+    bnyk: "banyak", byk: "banyak", bnyak: "banyak",
+    dkt: "dekat", sdkt: "sedikit", dikit: "sedikit", dkit: "sedikit",
+    skali: "sekali", skli: "sekali", skl: "sekali",
+    kyk: "seperti", ky: "seperti", kek: "seperti", kykny: "sepertinya", kyknya: "sepertinya", kyny: "sepertinya", sprt: "seperti", sprti: "seperti",
+    gt: "begitu", gtu: "begitu", gitu: "begitu",
+    gn: "begini", gni: "begini", gini: "begini", bgni: "begini",
+    sn: "sini", sni: "sini", st: "situ", stu: "situ", sna: "sana",
+    ni: "ini", tu: "itu", tuh: "itu", nih: "ini",
+    dng: "dong", dnk: "dong", dong: "dong",
+    msh: "masih", msih: "masih", msi: "masih",
+    udh: "sudah", sdh: "sudah", dah: "sudah", da: "sudah", uda: "sudah", udah: "sudah", sdah: "sudah",
+    blm: "belum", blom: "belum", blum: "belum", blon: "belum", belom: "belum",
+    lg: "lagi", lgi: "lagi",
+    trs: "terus", trus: "terus", trsny: "terusnya",
+    lgsg: "langsung", lsg: "langsung", lngsg: "langsung", lngsung: "langsung", lgsung: "langsung",
+    dl: "dulu", dlu: "dulu", dluan: "duluan", dln: "duluan",
+    br: "baru", bru: "baru", brsn: "barusan", brusan: "barusan",
+    mgkn: "mungkin", mngkn: "mungkin", mngkin: "mungkin",
+    psti: "pasti", pst: "pasti",
+    hrus: "harus", hrs: "harus", wjb: "wajib",
+    bkl: "bakal", bkal: "bakal", akn: "akan",
+    bs: "bisa", bsa: "bisa",
+    blh: "boleh", boleh: "boleh",
+    mw: "mau", mo: "mau", mauu: "mau",
+    pgn: "ingin", pngn: "ingin", pengen: "ingin", pgen: "ingin", ingn: "ingin",
+    prlu: "perlu", prl: "perlu", bth: "butuh", btuh: "butuh",
+    prnh: "pernah", prnah: "pernah",
+    sll: "selalu", sllu: "selalu", slalu: "selalu",
+    srg: "sering", srng: "sering",
+    jrg: "jarang", jrng: "jarang",
+    kdg: "kadang", kdng: "kadang",
+    skrg: "sekarang", skg: "sekarang", skr: "sekarang", skrng: "sekarang", skrang: "sekarang",
+    bsk: "besok", besk: "besok", bsok: "besok",
+    kmrn: "kemarin", kmren: "kemarin", kmarin: "kemarin", kmrin: "kemarin",
+    td: "tadi", tdi: "tadi",
+    ntr: "nanti", ntar: "nanti", tar: "nanti", nnt: "nanti", nnti: "nanti",
+    bntr: "sebentar", bntar: "sebentar", bentar: "sebentar", sbr: "sabar", sbar: "sabar",
+    cpt: "cepat", cpet: "cepat", cpat: "cepat", cptn: "cepatan", cepetan: "cepatan",
+    lma: "lama", lmbt: "lambat", lmbat: "lambat",
+    wkt: "waktu", wktu: "waktu",
+    hr: "hari", hri: "hari", mgg: "minggu", mnggu: "minggu", bln: "bulan", thn: "tahun",
+    jm: "jam", mnt: "menit", dtk: "detik", tgl: "tanggal",
+    pg: "pagi", pgi: "pagi", sg: "siang", sr: "sore", mlm: "malam", malem: "malam",
 
-    // Kata benda & transaksi harian (non-istilah khusus JB)
-    brg: "barang", brng: "barang", hrg: "harga", hrga: "harga",
-    hr: "hari", bln: "bulan", thn: "tahun", mgg: "minggu", mggu: "minggu",
-    jm: "jam", mnt: "menit", dtk: "detik", tgl: "tanggal", wkt: "waktu",
-    nm: "nama", nma: "nama", almt: "alamat", no: "nomor", nmr: "nomor", nomer: "nomor",
-    kec: "kecamatan", kab: "kabupaten", kel: "kelurahan", prov: "provinsi",
-    rek: "rekening", norek: "nomor rekening", an: "atas nama",
-    pkt: "paket", ongkir: "ongkos kirim", dskn: "diskon", grts: "gratis", ptg: "potongan",
-    lns: "lunas", krgnya: "kurangnya", sisa: "sisa", tmbhn: "tambahan",
-    fto: "foto", ft: "foto", vid: "video", vdo: "video", bkt: "bukti", bkti: "bukti",
-    pw: "kata sandi", pass: "kata sandi", pwd: "kata sandi", usn: "nama pengguna",
-    acc: "akun", akn: "akun", eml: "email", gml: "Gmail",
-    hp: "ponsel", hape: "ponsel", lptp: "laptop", kmptr: "komputer",
-    lvl: "level", btr: "baterai", btre: "baterai", lyr: "layar",
-    knds: "kondisi", spk: "spesifikasi", spek: "spesifikasi", klngkpn: "kelengkapan",
-    grns: "garansi", grnsi: "garansi", mns: "minus", tnp: "tanpa",
-
-    // Ekspresi sopan santun, persetujuan & singkatan chat internasional
-    mksh: "terima kasih", mksih: "terima kasih", makasih: "terima kasih", trmksh: "terima kasih",
-    trims: "terima kasih", tks: "terima kasih", thx: "terima kasih", tq: "terima kasih", ty: "terima kasih",
-    mf: "maaf", mff: "maaf", sry: "maaf", sorry: "maaf",
-    mhn: "mohon", pls: "tolong", plis: "tolong", pliss: "tolong",
-    slhkn: "silakan", silahkan: "silakan", smg: "semoga", smga: "semoga",
-    gpp: "tidak apa-apa", gapapa: "tidak apa-apa", gppkok: "tidak apa-apa kok",
-    ok: "oke", oky: "oke", okee: "oke", sip: "baik", siap: "siap", yoi: "iya", yap: "iya",
-    iy: "iya", iyh: "iya", iyah: "iya", y: "ya", yaa: "ya",
-    otw: "sedang di jalan", brb: "sebentar ya", btw: "ngomong-ngomong", fyi: "sebagai informasi",
-    asap: "secepat mungkin", imo: "menurut saya", imho: "menurut saya", cmiiw: "koreksi jika saya salah",
-    oot: "keluar dari topik", tbh: "jujur saja", ngl: "jujur saja", idk: "saya tidak tahu",
-    nvm: "tidak jadi", np: "sama-sama", gas: "ayo lanjut", gass: "ayo lanjut", kuy: "ayo", skuy: "ayo",
-    pap: "kirim foto sekarang", vc: "panggilan video", vn: "pesan suara", ss: "tangkapan layar",
-    sr: "rekam layar", tf: "transfer", trf: "transfer",
-    wa: "WhatsApp", ig: "Instagram", fb: "Facebook", tg: "Telegram", yt: "YouTube",
+    // Kata kerja & transaksi sehari-hari
+    bli: "beli", bl: "beli", blin: "belikan",
+    jl: "jual", jln: "jalan", jlan: "jalan",
+    byr: "bayar", byrn: "bayaran",
+    hrg: "harga", hrga: "harga", hrgny: "harganya", hrgnya: "harganya",
+    brg: "barang", brng: "barang", brgny: "barangnya", brgnya: "barangnya",
+    dpt: "dapat", dpet: "dapat", dpat: "dapat",
+    cri: "cari", cariin: "carikan",
+    pke: "pakai", pk: "pakai", pake: "pakai", pkai: "pakai", pki: "pakai",
+    pny: "punya", pnya: "punya",
+    tw: "tahu", tau: "tahu", thu: "tahu",
+    lht: "lihat", lt: "lihat", liat: "lihat", liatin: "lihat",
+    dgr: "dengar", dngr: "dengar", dnger: "dengar",
+    blg: "bilang", blng: "bilang",
+    tny: "tanya", tnya: "tanya", nanya: "tanya",
+    jwb: "jawab", jwab: "jawab",
+    ksh: "kasih", ksi: "kasih", kasi: "kasih", kasih: "kasih",
+    mnt: "minta", mnta: "minta",
+    ambl: "ambil", ambilin: "ambilkan",
+    bwa: "bawa", bw: "bawa",
+    krm: "kirim", krim: "kirim", krmkn: "kirimkan", kirimin: "kirimkan",
+    dtg: "datang", dtng: "datang", dateng: "datang",
+    plg: "pulang", plng: "pulang",
+    prgi: "pergi", prg: "pergi",
+    mkn: "makan", mnm: "minum", tdr: "tidur", bgn: "bangun",
+    krj: "kerja", krja: "kerja", sklh: "sekolah", klh: "kuliah",
+    rmh: "rumah", kntr: "kantor", tko: "toko", tmpt: "tempat",
+    almt: "alamat", nmr: "nomor", nm: "nama", nma: "nama",
+    bntu: "bantu", bntuin: "bantu", tlg: "tolong", tlng: "tolong", pls: "tolong", plis: "tolong",
+    cb: "coba", cba: "coba", cobain: "coba",
+    tgg: "tunggu", tggu: "tunggu", tnggu: "tunggu", tungguin: "tunggu",
+    gnt: "ganti", gnti: "ganti",
+    ubh: "ubah", tmbh: "tambah", tmbah: "tambah", krng: "kurang", krg: "kurang",
+    msk: "masuk", mskn: "masukkan", klr: "keluar", kluar: "keluar",
+    bka: "buka", ttp: "tutup",
+    smpn: "simpan", smpen: "simpan", hps: "hapus",
+    cek: "cek", ckin: "cek", periksa: "periksa",
+    psn: "pesan", psen: "pesan",
+    trm: "terima", trma: "terima", trima: "terima",
+    batalin: "batalkan", btl: "batal",
+    bkin: "bikin", bknin: "buatkan", buat: "buat",
+    pndh: "pindah", pndah: "pindah",
+    slsai: "selesai", slse: "selesai", beres: "beres",
+    mshh: "masih", mlai: "mulai",
+    tulis: "tulis", tls: "tulis", bca: "baca",
+    fkr: "pikir", pkr: "pikir", pkir: "pikir",
+    rsa: "rasa", kra: "kira", ykn: "yakin", rgu: "ragu",
+    prcy: "percaya", prcya: "percaya", crg: "curiga",
+    lpa: "lupa", ingt: "ingat", inget: "ingat",
+    phm: "paham", ngrti: "mengerti", grti: "mengerti", ngerti: "mengerti",
+    bngung: "bingung", bngg: "bingung",
+    sk: "suka", ska: "suka", syg: "sayang", snng: "senang", tkt: "takut",
+    cpk: "capek", cape: "capek", skt: "sakit", sht: "sehat",
+    slh: "salah", bgs: "bagus", bgus: "bagus", jlk: "jelek",
+    mrh: "murah", mhl: "mahal", mhal: "mahal",
+    amn: "aman", bhy: "bahaya", ptg: "penting", pntg: "penting",
+    srs: "serius", srius: "serius", bhg: "bohong", bhng: "bohong", jjr: "jujur", jls: "jelas",
+    rsk: "rusak", lncr: "lancar", brhsl: "berhasil", ggl: "gagal", sks: "sukses",
+    bsr: "besar", kcl: "kecil", pnjg: "panjang", pndek: "pendek", tnggi: "tinggi", rndh: "rendah",
+    jauh: "jauh", jh: "jauh", dket: "dekat",
+    brsih: "bersih", ktr: "kotor", rpi: "rapi",
+    bgtu: "begitu", smg: "semoga", smga: "semoga", slmt: "selamat",
+    sndri: "sendiri", sndiri: "sendiri", brngan: "barengan",
+    mf: "maaf", maap: "maaf", sry: "maaf", sorry: "maaf",
+    mksh: "terima kasih", mksih: "terima kasih", mks: "terima kasih", makasih: "terima kasih",
+    trmksh: "terima kasih", tq: "terima kasih", ty: "terima kasih", thx: "terima kasih", tks: "terima kasih", trims: "terima kasih",
+    sm2: "sama-sama", sama2: "sama-sama",
+    otw: "sedang di jalan", brb: "sebentar ya",
+    wkwk: "haha", wkwkwk: "haha", kwkw: "haha",
+    ktm: "ketemu", ktmu: "ketemu", ktemu: "ketemu", ketmu: "ketemu", ktm2: "ketemu-ketemu", tlp: "telepon", tlpn: "telepon", telp: "telepon", nlpn: "menelepon", chatny: "chatnya", fotony: "fotonya", videony: "videonya", hrgny: "harganya",
+    kbr: "kabar", kbar: "kabar", info: "info", infony: "infonya",
+    dtl: "detail", spek: "spesifikasi", kndsi: "kondisi", klngkpn: "kelengkapan",
+    fotonya: "fotonya", ft: "foto", vid: "video", vd: "video",
+    rek: "rekening", nomer: "nomor", nohp: "nomor HP",
+    ongkr: "ongkir", pket: "paket", krr: "kurir",
+    akn: "akun", akunya: "akunnya", aknnya: "akunnya",
+    pw: "password", pass: "password",
+    stts: "status", bkt: "bukti", bkti: "bukti",
+    grnsi: "garansi", grns: "garansi",
+    mns: "minus", mls: "mulus",
+    tmbhn: "tambahan", ptngn: "potongan", dskn: "diskon",
+    sdkt: "sedikit", stngh: "setengah", sbgian: "sebagian",
+    knfrm: "konfirmasi", knfrmsi: "konfirmasi",
+    prses: "proses", prss: "proses",
+    mntp: "mantap", mantul: "mantap betul", gokil: "keren",
+    anjir: "wah", anjay: "wah", woy: "hei", woi: "hei",
+    cuy: "kawan", coy: "kawan", bro: "bro", bre: "bro",
+    skuy: "ayo", kuy: "ayo", gas: "ayo", gaskeun: "ayo",
+    santuy: "santai", sante: "santai", sntai: "santai",
+    mager: "malas gerak", gabut: "senggang", baper: "terbawa perasaan",
+    kepo: "ingin tahu", julid: "iri", halu: "berkhayal",
+    bucin: "budak cinta", gercep: "gerak cepat", satset: "cepat dan cekatan",
+    mending: "lebih baik", mndg: "lebih baik", mnding: "lebih baik",
+    kdg2: "kadang-kadang", ht2: "hati-hati",
+    dmn2: "di mana-mana", mn2: "mana-mana", kmn2: "ke mana-mana",
+    gmn2: "bagaimana-bagaimana", knp2: "kenapa-kenapa",
+    ap2: "apa-apa", sp2: "siapa-siapa",
+    jgn2: "jangan-jangan", kr2: "kira-kira", rt2: "rata-rata",
+    gr2: "gara-gara", tb2: "tiba-tiba", lm2: "lama-lama",
+    bnr2: "benar-benar", bner2: "benar-benar",
+    cm2: "cuma-cuma", sia2: "sia-sia",
+    pln2: "pelan-pelan", cpt2: "cepat-cepat",
+    dkt2: "sedikit-sedikit", byk2: "banyak-banyak", bnyk2: "banyak-banyak",
+    mhl2: "mahal-mahal", mrh2: "murah-murah",
+    brg2: "barang-barang", org2: "orang-orang", tmn2: "teman-teman",
+    ank2: "anak-anak", jln2: "jalan-jalan",
+    tny2: "tanya-tanya", lt2: "lihat-lihat", lht2: "lihat-lihat",
+    cr2: "cari-cari", mcm2: "macam-macam",
+    awl2: "awal-awal", akhr2: "akhir-akhir", ml2: "mula-mula",
+    bgt2: "banget",
   };
 
-  // Kata dasar untuk pola pengulangan angka 2 (misal: brg2 -> barang-barang, mhl2 -> mahal-mahal)
-  function expandReduplication(lowerWord) {
-    const m = /^([a-z]+)(2)$/.exec(lowerWord);
-    if (!m) return null;
-    const stem = m[1];
-    // Cek stem di peta singkatan dulu
-    const base = CHAT_ABBREV_MAP[stem] || stem;
-    if (base.includes(" ")) return null; // hindari pengulangan frasa multi-kata
-    // Hanya terima stem >= 2 huruf agar tidak mengubah kode seperti "a2" atau "v2"
-    if (stem.length < 2) return null;
-    if (["v2", "v3", "ps2", "s2", "f2", "m2", "l2", "g2", "r2", "c2", "d2", "e2", "h2", "j2", "k2", "n2", "p2", "t2", "x2", "z2"].includes(lowerWord)) {
-      return null;
-    }
-    return `${base}-${base}`;
-  }
-
-  function matchCasing(original, replacement) {
-    if (!original) return replacement;
-    if (original === original.toUpperCase() && original.length > 1 && replacement.length <= 4) {
+  function matchCasing(orig, replacement) {
+    if (!orig || !replacement) return replacement;
+    if (orig.length > 1 && orig === orig.toUpperCase() && /[A-Z]/.test(orig)) {
       return replacement.toUpperCase();
     }
-    if (original[0] === original[0].toUpperCase() && original[0] !== original[0].toLowerCase()) {
+    if (orig[0] === orig[0].toUpperCase() && orig[0] !== orig[0].toLowerCase()) {
       return replacement[0].toUpperCase() + replacement.slice(1);
     }
     return replacement;
   }
 
-  /**
-   * Normalisasi teks chat menjadi kalimat bersih tanpa singkatan chat harian.
-   * @param {string} text - Teks asli dari pengguna
-   * @param {Array} jbMatches - Span istilah JB yang terdeteksi (agar tidak bentrok saat mode preserveJB)
-   * @param {boolean} expandJBToo - Jika true, istilah JB juga dijelaskan dalam kalimat bersih
-   */
-  function normalizeChat(text, jbMatches, expandJBToo) {
-    if (!text || !text.trim()) {
+  function lookupBase(word) {
+    if (Object.prototype.hasOwnProperty.call(CHAT_ABBREV_MAP, word)) {
+      return CHAT_ABBREV_MAP[word];
+    }
+    return null;
+  }
+
+  function expandMorphology(lower) {
+    // 1. Cek pola reduplikasi angka 2 (mis. "mhl2", "brg2", "tny2", "hrg2", "akun2")
+    const m2 = /^([a-z]{2,})2([a-z]*)$/.exec(lower);
+    if (m2) {
+      const stem = m2[1];
+      const tail = m2[2] || "";
+      const base = lookupBase(stem) || stem;
+      const tailClean = tail === "ny" ? "nya" : tail;
+      return `${base}-${base}${tailClean}`;
+    }
+
+    // 2. Cek akhiran umum (-ny -> -nya, -nya, -ku, -mu, -in, -kan)
+    const suffixRules = [
+      { re: /^([a-z]{2,})ny$/, add: "nya" },
+      { re: /^([a-z]{2,})nya$/, add: "nya" },
+      { re: /^([a-z]{2,})ku$/, add: "ku" },
+      { re: /^([a-z]{2,})mu$/, add: "mu" },
+      { re: /^([a-z]{2,})kan$/, add: "kan" },
+      { re: /^([a-z]{2,})kn$/, add: "kan" },
+    ];
+    for (const rule of suffixRules) {
+      const m = rule.re.exec(lower);
+      if (m) {
+        const base = lookupBase(m[1]);
+        if (base && !base.includes(" ")) {
+          return base + rule.add;
+        }
+      }
+    }
+
+    // 3. Cek awalan di- / ke- / se- yang nempel ke singkatan (mis. dikrm -> dikirim, kmn -> ke mana)
+    const prefixRules = [
+      { re: /^di([a-z]{2,})$/, pre: "di" },
+      { re: /^ke([a-z]{2,})$/, pre: "ke" },
+      { re: /^se([a-z]{2,})$/, pre: "se" },
+    ];
+    for (const rule of prefixRules) {
+      const m = rule.re.exec(lower);
+      if (m) {
+        const base = lookupBase(m[1]);
+        if (base && !base.includes(" ")) {
+          return rule.pre + base;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  // Token singkatan chat harian berfrekuensi tinggi yang selalu diutamakan saat bertabrakan dengan kode 2-3 huruf JB/game
+  const CHAT_PRIORITY_TOKENS = new Set([
+    "mw", "hrg", "bs", "blm", "sdh", "udh", "lg", "dl", "dlu", "tp", "tpi",
+    "yg", "gk", "ga", "gak", "tdk", "jd", "jdi", "jg", "jga", "sm", "sma",
+    "dr", "dri", "ak", "aq", "gw", "gue", "kmu", "km", "lu", "lo", "aj", "aja",
+    "bgt", "bgtt", "bngt", "skrg", "ntar", "ntr", "mksh", "makasih", "tq", "ty",
+    "brg", "sy", "sya", "dtg", "krm", "ok", "oke", "ya", "mn", "dmn", "kmn",
+    "gmn", "knp", "kpn", "brp", "sp", "ap", "sg", "sr", "pg", "hr", "bln", "thn",
+    "jm", "mnt", "dtk", "tgl", "nm", "bl", "jl", "sk", "kt", "dy", "ni", "tu"
+  ]);
+
+  function normalizeChat(rawText, jbMatches, options) {
+    const opts = options || {};
+    const expandJb = Boolean(opts.expandJbTerms);
+    const text = String(rawText || "");
+    if (!text.trim()) {
       return { cleanText: "", replacements: [] };
     }
 
-    // Prioritaskan singkatan chat sehari-hari saat bertabrakan dengan kode pendek JB/game (mis. mw -> mau, hrg -> harga, bs -> bisa)
-    const CHAT_PRIORITY_TOKENS = new Set([
-      "mw", "hrg", "bs", "blm", "sdh", "udh", "lg", "dl", "dlu", "tp", "tpi",
-      "yg", "gk", "ga", "gak", "tdk", "jd", "jdi", "jg", "jga", "sm", "sma",
-      "dr", "dri", "ak", "aq", "gw", "gue", "kmu", "km", "lu", "lo", "aj", "aja",
-      "bgt", "bgtt", "bngt", "skrg", "ntar", "ntr", "mksh", "makasih", "tq", "ty",
-      "brg", "sy", "sya", "dtg", "krm", "ok", "oke", "ya"
-    ]);
     const hasSkinWearContext = /\b(cs2|csgo|skin|float|stattrak|factory new|minimal wear|field tested|battle scarred)\b/i.test(text);
 
     // Tandai rentang indeks karakter yang merupakan istilah JB
@@ -226,16 +346,16 @@
     let i = 0;
 
     while (i < text.length) {
-      // Jika posisi i adalah awal span istilah JB
       if (jbSpanAt.has(i)) {
         const sp = jbSpanAt.get(i);
         const orig = text.slice(sp.start, sp.end);
-        if (expandJBToo && sp.entry && sp.entry.expansion && sp.entry.expansion.toLowerCase() !== sp.entry.term.toLowerCase()) {
-          out += `${sp.entry.expansion}`;
-          const key = `${orig.toLowerCase()}->${sp.entry.expansion.toLowerCase()}`;
+        if (expandJb && sp.entry && sp.entry.expansion) {
+          const exp = sp.entry.expansion;
+          out += exp;
+          const key = `${orig.toLowerCase()}->${exp.toLowerCase()}`;
           if (!seenPairs.has(key)) {
             seenPairs.add(key);
-            replacements.push({ from: orig, to: sp.entry.expansion, kind: "jb" });
+            replacements.push({ from: orig, to: exp, kind: "jb" });
           }
         } else {
           out += orig;
@@ -244,7 +364,6 @@
         continue;
       }
 
-      // Tangkap token kata alfanumerik (termasuk pola kata2)
       const ch = text[i];
       if (/[A-Za-z0-9]/.test(ch)) {
         let j = i;
@@ -254,7 +373,6 @@
         const word = text.slice(i, j);
         const lower = word.toLowerCase();
 
-        // Cek angka nominal seperti 450k -> 450 ribu, 2jt -> 2 juta
         const kMatch = /^(\d+)k$/i.exec(word);
         const jtMatch = /^(\d+(?:[.,]\d+)?)jt$/i.exec(word);
         const rbMatch = /^(\d+)rb$/i.exec(word);
@@ -266,11 +384,8 @@
           repl = `${jtMatch[1]} juta`;
         } else if (rbMatch) {
           repl = `${rbMatch[1]} ribu`;
-        } else if (Object.prototype.hasOwnProperty.call(CHAT_ABBREV_MAP, lower)) {
-          repl = CHAT_ABBREV_MAP[lower];
         } else {
-          const redup = expandReduplication(lower);
-          if (redup) repl = redup;
+          repl = lookupBase(lower) || expandMorphology(lower);
         }
 
         if (repl && repl.toLowerCase() !== lower) {
@@ -291,7 +406,6 @@
       }
     }
 
-    // Rapikan spasi ganda & kapitalisasi huruf pertama kalimat
     let cleanText = out
       .replace(/[ \t]{2,}/g, " ")
       .replace(/\s+([,.!?])/g, "$1")

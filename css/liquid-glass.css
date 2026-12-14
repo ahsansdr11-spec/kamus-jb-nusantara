@@ -1,4 +1,4 @@
-/* Leksikon JB Nusantara V3 — Animated Blue-White Blurred Gradient Mesh + Drastic True Liquid Glass */
+/* Leksikon JB Nusantara V4 - Animated Blue-White Blurred Gradient Mesh + Drastic True Liquid Glass */
 
 /* ---------- 1. Animated Moving Blue-White Blurred Gradient Background ---------- */
 body {
@@ -27,7 +27,7 @@ body {
 .mesh-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(78px);
+  /* Soft diffused radial-gradient glow without heavy per-frame blur stall */
   will-change: transform;
   opacity: 0.85;
 }
@@ -333,4 +333,69 @@ body {
   .liquid-glass::after {
     transition: none;
   }
+}
+
+
+/* ---------- V4 Stacking Context Fix: Autocomplete Dropdown Always Above Chips & Alphabet Bar ---------- */
+.search-box,
+.search-wrap,
+.hero-search-wrap {
+  position: relative !important;
+  z-index: 260 !important;
+  overflow: visible !important;
+}
+.search-box.liquid-glass {
+  overflow: visible !important;
+  isolation: auto !important;
+}
+.search-box .suggest-list,
+.suggest-list {
+  position: absolute !important;
+  z-index: 320 !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(12px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(180%) !important;
+}
+[data-theme="dark"] .search-box .suggest-list,
+[data-theme="dark"] .suggest-list {
+  background: rgba(15, 23, 42, 0.96) !important;
+}
+.quick-chips,
+.quick-chip,
+.alphabet-bar,
+.mobile-filter-btn,
+.toolbar {
+  z-index: 1;
+}
+.site-header {
+  z-index: 400 !important;
+}
+.drawer-backdrop {
+  z-index: 550 !important;
+}
+.drawer,
+.mobile-filter-drawer {
+  z-index: 600 !important;
+}
+
+
+.search-box-wrap,
+.search-capsule,
+.search-box-wrap.search-capsule.liquid-glass {
+  position: relative !important;
+  z-index: 280 !important;
+  overflow: visible !important;
+}
+.hero-section,
+.hero-band {
+  position: relative;
+  z-index: 20;
+}
+.quick-row,
+.quick-chip,
+.alpha-bar,
+.mobile-filter-btn,
+#main-content {
+  position: relative;
+  z-index: 1;
 }

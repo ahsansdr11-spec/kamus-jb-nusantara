@@ -1,4 +1,4 @@
-/* Leksikon JB Nusantara V3 — 5 Fitur Baru Super Berguna:
+/* Leksikon JB Nusantara V4, 5 Fitur Baru Super Berguna:
  * 1. Generator Nota / Kwitansi Digital JB (Unduh PNG via Canvas 2D + Salin Teks)
  * 2. Kalkulator Margin & Laba Jualan (Reseller / Dropship / Marketplace)
  * 3. Pelacak Garansi Personal & Transaksi (Countdown Tersimpan di localStorage)
@@ -85,7 +85,7 @@
           <div class="receipt-head">
             <div>
               <div style="font-family:var(--font-serif);font-size:1.15rem;font-weight:700;color:var(--accent-primary)">KWITANSI DIGITAL JB</div>
-              <div style="font-size:0.78rem;color:var(--ink-muted)">No: ${d.code} • ${d.date}</div>
+              <div style="font-size:0.78rem;color:var(--ink-muted)">No: ${d.code} | ${d.date}</div>
             </div>
             <span class="tag tag-risk-Rendah">LUNAS / DEAL</span>
           </div>
@@ -184,7 +184,7 @@
       ctx.fillText("Catatan Garansi: " + d.note.slice(0, 78), 48, 538);
       ctx.fillStyle = "#7D8CA8";
       ctx.font = "500 15px sans-serif";
-      ctx.fillText("Dibuat dengan Leksikon JB Nusantara V3 — Simpan bukti ini beserta video unboxing.", 48, 576);
+      ctx.fillText("Dibuat dengan Leksikon JB Nusantara V4, Simpan bukti ini beserta video unboxing.", 48, 576);
 
       const url = canvas.toDataURL("image/png");
       const a = document.createElement("a");
@@ -205,7 +205,7 @@
     if (copyBtn) {
       copyBtn.addEventListener("click", () => {
         const d = getData();
-        const txt = `[KWITANSI DIGITAL JB — ${d.code}]\nTanggal : ${d.date}\nPenjual : ${d.seller}\nPembeli : ${d.buyer}\nItem    : ${d.item}\nKondisi : ${d.cond}\nMetode  : ${d.method}\nTotal   : ${formatRp(d.price)}\nGaransi : ${d.note}`;
+        const txt = `[KWITANSI DIGITAL JB, ${d.code}]\nTanggal : ${d.date}\nPenjual : ${d.seller}\nPembeli : ${d.buyer}\nItem    : ${d.item}\nKondisi : ${d.cond}\nMetode  : ${d.method}\nTotal   : ${formatRp(d.price)}\nGaransi : ${d.note}`;
         safeCopy(txt, showToast, "Teks nota digital berhasil disalin");
       });
     }
@@ -289,7 +289,7 @@
           const diffDays = Math.ceil((endMs - now) / 86400000);
           const statusTag =
             diffDays > 1
-              ? `<span class="tag tag-risk-Rendah">Aktif • Sisa ${diffDays} hari</span>`
+              ? `<span class="tag tag-risk-Rendah">Aktif | Sisa ${diffDays} hari</span>`
               : diffDays === 1
               ? `<span class="tag tag-risk-Sedang">Besok Berakhir</span>`
               : `<span class="tag tag-risk-Tinggi">Garansi Selesai</span>`;
@@ -297,7 +297,7 @@
             <div class="war-item">
               <div>
                 <strong>${escapeHtml(it.item)}</strong>
-                <div style="font-size:0.8rem;color:var(--ink-muted)">Penjual: ${escapeHtml(it.seller)} • Beli: ${escapeHtml(it.date)} (${it.days} hari)</div>
+                <div style="font-size:0.8rem;color:var(--ink-muted)">Penjual: ${escapeHtml(it.seller)} | Beli: ${escapeHtml(it.date)} (${it.days} hari)</div>
               </div>
               <div style="display:flex;align-items:center;gap:0.45rem">
                 ${statusTag}
@@ -366,7 +366,7 @@
         .map(
           (c, i) => `
           <div class="war-item" style="padding:0.5rem 0.7rem">
-            <span><strong>${escapeHtml(c.name)}</strong> — ${escapeHtml(c.price)} <span class="tag tag-type">${escapeHtml(c.status)}</span></span>
+            <span><strong>${escapeHtml(c.name)}</strong>, ${escapeHtml(c.price)} <span class="tag tag-type">${escapeHtml(c.status)}</span></span>
             <button type="button" class="bm-btn" data-pl-del="${i}">Hapus</button>
           </div>
         `
@@ -481,7 +481,7 @@
     render();
   }
 
-  window.JBToolsV3 = {
+  window.JBToolsV4 = {
     safeCopy,
     loadCustomTerms,
     initReceiptGenerator,

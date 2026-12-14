@@ -1,4 +1,4 @@
-/* Leksikon JB Nusantara V2 — 7 Fitur Unik JB + Pointer Liquid Glass Specular Handler */
+/* Leksikon JB Nusantara V2, 7 Fitur Unik JB + Pointer Liquid Glass Specular Handler */
 (function () {
   "use strict";
 
@@ -176,9 +176,9 @@
 
       let text = "";
       if (kind === "wts") {
-        text = `[WTS — JUAL CEPAT]\nBarang/Akun : ${item}\nKondisi     : ${cond}\nHarga       : ${price}\nLokasi/Kirim: ${loc}\n\nKetentuan:\n- Wajib rekber terpercaya atau transaksi marketplace (fee buyer)\n- Video unboxing tanpa jeda wajib untuk klaim garansi\n- Minat serius langsung PC / DM, no PHP & no HNR.`;
+        text = `[WTS, JUAL CEPAT]\nBarang/Akun : ${item}\nKondisi     : ${cond}\nHarga       : ${price}\nLokasi/Kirim: ${loc}\n\nKetentuan:\n- Wajib rekber terpercaya atau transaksi marketplace (fee buyer)\n- Video unboxing tanpa jeda wajib untuk klaim garansi\n- Minat serius langsung PC / DM, no PHP & no HNR.`;
       } else if (kind === "wtb") {
-        text = `[WTB — DICARI SERIUS]\nDicari      : ${item}\nKriteria    : ${cond}\nBudget      : ${price}\nDomisili    : ${loc}\n\nCatatan:\n- Prioritas unit mulus/akun aman (monsep/allun)\n- Wajib rekber resmi atau COD/PCB\n- Langsung tawarkan foto + harga nett di PC ya gan.`;
+        text = `[WTB, DICARI SERIUS]\nDicari      : ${item}\nKriteria    : ${cond}\nBudget      : ${price}\nDomisili    : ${loc}\n\nCatatan:\n- Prioritas unit mulus/akun aman (monsep/allun)\n- Wajib rekber resmi atau COD/PCB\n- Langsung tawarkan foto + harga nett di PC ya gan.`;
       } else if (kind === "rekber") {
         text = `[FORMAT GRUP REKBER RESMI]\nPenjual     : @penjual\nPembeli     : @pembeli\nBarang/Akun : ${item}\nSpek/Minus  : ${cond}\nNominal Deal: ${price}\nFee Rekber  : Ditanggung Pembeli / Split\n\nKetentuan Garansi:\n- Dana dicairkan setelah pembeli konfirmasi "DONE" dan cek kelengkapan.\n- Jika tidak sesuai deskripsi, wajib refund penuh.`;
       } else {
@@ -485,10 +485,10 @@
     function renderCard() {
       cardEl.classList.remove("is-flipped");
       const item = deck[index];
-      frontCat.textContent = `${item.category} • ${item.type}`;
+      frontCat.textContent = `${item.category} | ${item.type}`;
       frontTerm.textContent = item.term;
       frontHint.textContent = "Klik kartu ini untuk membalik dan melihat arti lengkapnya";
-      backExp.textContent = `${item.term} — ${item.expansion}`;
+      backExp.textContent = `${item.term}, ${item.expansion}`;
       backMeaning.textContent = item.meaning;
       backExample.textContent = `Contoh: "${item.example}"`;
       counterEl.textContent = `Kartu ${index + 1} dari ${deck.length}`;

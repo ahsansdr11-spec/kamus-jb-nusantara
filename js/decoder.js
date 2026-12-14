@@ -1,4 +1,4 @@
-/* Leksikon JB Nusantara V2 — Penerjemah Chat JB + Detektor Risiko Anti-Scam (0-100) */
+/* Leksikon JB Nusantara V2, Penerjemah Chat JB + Detektor Risiko Anti-Scam (0-100) */
 (function () {
   "use strict";
 
@@ -67,11 +67,11 @@
     let advice = "Pesan ini cenderung mengikuti praktik jual beli wajar. Tetap verifikasi keaslian admin rekber dan simpan bukti pembayaran.";
 
     if (score < 45) {
-      verdict = "Bahaya Tinggi — Tunda Transaksi";
+      verdict = "Bahaya Tinggi, Tunda Transaksi";
       tone = "Tinggi";
       advice = "Terdeteksi beberapa sinyal kuat penipuan. Jangan mentransfer uang langsung, jangan klik tautan/APK, dan wajib gunakan rekber terverifikasi.";
     } else if (score < 75) {
-      verdict = "Waspada — Perlu Verifikasi Ekstra";
+      verdict = "Waspada, Perlu Verifikasi Ekstra";
       tone = "Sedang";
       advice = "Ada beberapa poin sensitif yang perlu dipastikan tertulis di chat (kondisi barang, status bind, dan jaminan rekber) sebelum deal.";
     }

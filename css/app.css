@@ -1,4 +1,4 @@
-/* Leksikon JB Nusantara V2 — Layout, Components, Mobile Drawer & 7 Unique JB Tools */
+/* Leksikon JB Nusantara V2, Layout, Components, Mobile Drawer & 7 Unique JB Tools */
 
 /* ---------- Header ---------- */
 .site-header {
@@ -1753,7 +1753,7 @@
 }
 
 
-/* ---------- V3 Drastic UI Polish & New Feature Components ---------- */
+/* ---------- V4 Drastic UI Polish & New Feature Components ---------- */
 .btn-primary:hover,
 .btn-secondary:hover,
 .quick-chip:hover {
@@ -1899,4 +1899,69 @@
 
 .subnav-bar::-webkit-scrollbar {
   display: none;
+}
+
+
+/* ---------- V4.1 Fix: Calculator Grid 2x2 Symmetry & Zero Input Overflow ---------- */
+#tool-panel-calc .tools-grid,
+#tool-panel-calc .calc-grid,
+.tools-grid-3,
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1.25rem;
+}
+@media (max-width: 820px) {
+  #tool-panel-calc .tools-grid,
+  #tool-panel-calc .calc-grid,
+  .tools-grid-3,
+  .calc-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+.tool-card,
+.calc-card,
+.form-grid,
+.form-row,
+.field-row,
+.field-group,
+.input-group,
+.tool-card > *,
+.calc-card > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+.tool-card input,
+.tool-card select,
+.tool-card textarea,
+.calc-card input,
+.calc-card select,
+.calc-card textarea {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tool-card label,
+.calc-card label {
+  display: block;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.form-grid-2,
+.field-grid-2,
+.calc-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0.75rem;
+}
+@media (max-width: 520px) {
+  .form-grid-2,
+  .field-grid-2,
+  .calc-inputs {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
 }
