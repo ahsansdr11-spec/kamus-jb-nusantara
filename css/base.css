@@ -109,3 +109,13 @@ mark {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Hilangkan efek flash biru saat tombol/kartu disentuh di HP */
+*, *::before, *::after {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a, summary, input, select, textarea, [role="button"], .term-card, .term-row {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
