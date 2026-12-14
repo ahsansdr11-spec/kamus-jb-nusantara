@@ -1,0 +1,336 @@
+/* Leksikon JB Nusantara V3 — Animated Blue-White Blurred Gradient Mesh + Drastic True Liquid Glass */
+
+/* ---------- 1. Animated Moving Blue-White Blurred Gradient Background ---------- */
+body {
+  background: #F6FAFF;
+  position: relative;
+  min-height: 100vh;
+}
+
+[data-theme="dark"] body {
+  background: #070D19;
+}
+
+.ambient-mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(155deg, #FFFFFF 0%, #EEF5FF 48%, #E1EEFF 100%);
+}
+
+[data-theme="dark"] .ambient-mesh-bg {
+  background: linear-gradient(155deg, #070D19 0%, #0B162C 50%, #091326 100%);
+}
+
+.mesh-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(78px);
+  will-change: transform;
+  opacity: 0.85;
+}
+
+.mesh-orb-1 {
+  width: 58vw;
+  height: 58vw;
+  max-width: 780px;
+  max-height: 780px;
+  top: -18%;
+  left: -12%;
+  background: radial-gradient(circle at 40% 40%, rgba(28, 114, 245, 0.42), rgba(56, 169, 255, 0.18) 56%, transparent 74%);
+  animation: orbDriftA 22s ease-in-out infinite alternate;
+}
+
+.mesh-orb-2 {
+  width: 52vw;
+  height: 52vw;
+  max-width: 700px;
+  max-height: 700px;
+  top: 12%;
+  right: -14%;
+  background: radial-gradient(circle at 50% 50%, rgba(15, 82, 186, 0.36), rgba(96, 175, 255, 0.20) 52%, transparent 74%);
+  animation: orbDriftB 26s ease-in-out infinite alternate;
+}
+
+.mesh-orb-3 {
+  width: 48vw;
+  height: 48vw;
+  max-width: 640px;
+  max-height: 640px;
+  bottom: -16%;
+  left: 24%;
+  background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.34), rgba(15, 82, 186, 0.14) 58%, transparent 75%);
+  animation: orbDriftC 20s ease-in-out infinite alternate;
+}
+
+.mesh-orb-4 {
+  width: 36vw;
+  height: 36vw;
+  max-width: 480px;
+  max-height: 480px;
+  top: 44%;
+  left: -6%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.92), rgba(186, 224, 255, 0.38) 55%, transparent 76%);
+  animation: orbDriftD 18s ease-in-out infinite alternate;
+}
+
+[data-theme="dark"] .mesh-orb-1 {
+  background: radial-gradient(circle at 40% 40%, rgba(37, 99, 235, 0.38), rgba(14, 165, 233, 0.15) 56%, transparent 74%);
+}
+[data-theme="dark"] .mesh-orb-2 {
+  background: radial-gradient(circle at 50% 50%, rgba(15, 82, 186, 0.42), rgba(59, 130, 246, 0.16) 54%, transparent 74%);
+}
+[data-theme="dark"] .mesh-orb-3 {
+  background: radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.28), rgba(30, 64, 175, 0.14) 58%, transparent 75%);
+}
+[data-theme="dark"] .mesh-orb-4 {
+  background: radial-gradient(circle at 50% 50%, rgba(96, 165, 250, 0.18), rgba(15, 23, 42, 0.10) 58%, transparent 76%);
+}
+
+@keyframes orbDriftA {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(10vw, 7vh, 0) scale(1.09); }
+  100% { transform: translate3d(4vw, 15vh, 0) scale(0.95); }
+}
+
+@keyframes orbDriftB {
+  0%   { transform: translate3d(0, 0, 0) scale(1.04); }
+  50%  { transform: translate3d(-11vw, 10vh, 0) scale(0.94); }
+  100% { transform: translate3d(-6vw, -8vh, 0) scale(1.1); }
+}
+
+@keyframes orbDriftC {
+  0%   { transform: translate3d(0, 0, 0) scale(0.96); }
+  50%  { transform: translate3d(12vw, -10vh, 0) scale(1.08); }
+  100% { transform: translate3d(-8vw, -4vh, 0) scale(1.02); }
+}
+
+@keyframes orbDriftD {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(14vw, -8vh, 0) scale(1.14); }
+}
+
+/* Make masthead transparent so moving blue-white orbs glide right behind Liquid Glass */
+.masthead {
+  position: relative;
+  background: transparent;
+  border-bottom: 1px solid rgba(15, 82, 186, 0.10);
+}
+
+[data-theme="dark"] .masthead {
+  border-bottom-color: rgba(148, 197, 255, 0.12);
+}
+
+/* ---------- 2. True Optical Liquid Glass Surface (NOT Frosted Glass) ---------- */
+.liquid-glass {
+  --lg-x: 50%;
+  --lg-y: 0%;
+  position: relative;
+  background: linear-gradient(
+    138deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.28) 48%,
+    rgba(224, 240, 255, 0.44) 100%
+  );
+  -webkit-backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.02);
+  backdrop-filter: blur(7px) saturate(210%) contrast(1.06) brightness(1.02);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1.5px 0 rgba(15, 82, 186, 0.14),
+    0 12px 32px -14px rgba(15, 45, 98, 0.16),
+    0 2px 8px rgba(15, 45, 98, 0.05);
+  transition: box-shadow 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+[data-theme="dark"] .liquid-glass {
+  background: linear-gradient(
+    138deg,
+    rgba(24, 38, 64, 0.58) 0%,
+    rgba(14, 23, 40, 0.40) 52%,
+    rgba(23, 42, 74, 0.50) 100%
+  );
+  -webkit-backdrop-filter: blur(8px) saturate(195%) contrast(1.08) brightness(1.04);
+  backdrop-filter: blur(8px) saturate(195%) contrast(1.08) brightness(1.04);
+  border-color: rgba(168, 208, 255, 0.26);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+    inset 1px 0 0 rgba(168, 208, 255, 0.16),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.45),
+    0 16px 36px -14px rgba(0, 0, 0, 0.60),
+    0 2px 10px rgba(0, 0, 0, 0.30);
+}
+
+/* Pointer-reactive optical caustic highlight */
+.liquid-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    280px circle at var(--lg-x) var(--lg-y),
+    rgba(255, 255, 255, 0.56),
+    rgba(255, 255, 255, 0.12) 42%,
+    transparent 72%
+  );
+  opacity: 0.78;
+  transition: opacity 0.25s ease;
+  z-index: 0;
+}
+
+[data-theme="dark"] .liquid-glass::after {
+  background: radial-gradient(
+    280px circle at var(--lg-x) var(--lg-y),
+    rgba(165, 212, 255, 0.24),
+    rgba(165, 212, 255, 0.06) 44%,
+    transparent 72%
+  );
+}
+
+/* Subtle SVG displacement refraction rim on hero/featured glass elements */
+.lg-refract-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.68);
+  filter: url(#liquid-glass-refract);
+  opacity: 0.58;
+  z-index: 0;
+}
+
+[data-theme="dark"] .lg-refract-rim {
+  border-color: rgba(145, 198, 255, 0.34);
+  opacity: 0.48;
+}
+
+/* Keep normal children above sheen while preserving absolute-positioned controls & sr-only */
+.liquid-glass > :not(.lg-refract-rim):not(.search-icon):not(.search-right-tools):not(.suggest-list):not(.sr-only) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 3. Placement Overrides for Liquid Glass Across the Entire App ---------- */
+.site-header.liquid-glass {
+  position: sticky;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  border-radius: 0;
+}
+
+.search-capsule.liquid-glass {
+  border-radius: 16px;
+  padding: 3px;
+}
+
+.search-capsule.liquid-glass:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 0 0 3px rgba(15, 82, 186, 0.16),
+    0 16px 36px -14px rgba(15, 82, 186, 0.28);
+}
+
+.search-capsule .search-input {
+  background: rgba(255, 255, 255, 0.42);
+  border: 0;
+  border-radius: 13px;
+}
+
+[data-theme="dark"] .search-capsule .search-input {
+  background: rgba(9, 16, 30, 0.38);
+}
+
+.alpha-bar.liquid-glass {
+  border-radius: 14px;
+  padding: 0.55rem 0.7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.panel-box.liquid-glass,
+.tool-card.liquid-glass,
+.compare-col.liquid-glass,
+.decoder-output-box.liquid-glass,
+.quiz-card.liquid-glass,
+.stat-card.liquid-glass,
+.entries-container.mode-list.liquid-glass,
+.mode-grid .entry-card.liquid-glass,
+.empty-state.liquid-glass {
+  border-radius: var(--radius-lg);
+}
+
+.mode-list.liquid-glass .entry-card {
+  background: transparent;
+  border-bottom: 1px solid rgba(15, 82, 186, 0.10);
+}
+
+[data-theme="dark"] .mode-list.liquid-glass .entry-card {
+  border-bottom-color: rgba(148, 197, 255, 0.12);
+}
+
+.mode-list.liquid-glass .entry-card:hover {
+  background: rgba(255, 255, 255, 0.46);
+}
+
+[data-theme="dark"] .mode-list.liquid-glass .entry-card:hover {
+  background: rgba(34, 54, 88, 0.45);
+}
+
+.drawer.liquid-glass-drawer {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(241, 248, 255, 0.82) 100%
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(200%);
+  backdrop-filter: blur(14px) saturate(200%);
+  border-left: 1px solid rgba(255, 255, 255, 0.88);
+}
+
+[data-theme="dark"] .drawer.liquid-glass-drawer {
+  background: linear-gradient(
+    160deg,
+    rgba(16, 25, 42, 0.88) 0%,
+    rgba(11, 18, 32, 0.86) 100%
+  );
+  border-left-color: rgba(148, 197, 255, 0.24);
+}
+
+.drawer-header.liquid-glass {
+  position: sticky;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  border-radius: 0;
+}
+
+.site-footer.liquid-glass {
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 0;
+}
+
+.lg-pill {
+  border-radius: 999px;
+}
+
+.lg-card {
+  border-radius: var(--radius-lg);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .mesh-orb {
+    animation: none !important;
+  }
+  .liquid-glass,
+  .liquid-glass::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,99 @@
+/* Leksikon JB Nusantara V2 — Semantic Design Tokens */
+:root {
+  /* Surfaces */
+  --bg-canvas: #F5F7FB;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EDF1F7;
+  --bg-elevated: #FFFFFF;
+  --bg-mark: #FEF08A;
+
+  /* Ink */
+  --ink-primary: #121824;
+  --ink-secondary: #465064;
+  --ink-muted: #616E86;
+  --ink-inverse: #FFFFFF;
+
+  /* Borders */
+  --border-default: #D9E0EC;
+  --border-strong: #B4C0D4;
+
+  /* Accents (Cobalt Lexicon) */
+  --accent-primary: #0F52BA;
+  --accent-primary-hover: #0B3E8F;
+  --accent-soft: #EBF2FC;
+  --accent-border: #B8D2F8;
+
+  /* Semantic Risk & Status */
+  --risk-low-bg: #E6F5F2;
+  --risk-low-text: #0D6E66;
+  --risk-low-border: #B2DFD8;
+
+  --risk-mid-bg: #FEF4E4;
+  --risk-mid-text: #944604;
+  --risk-mid-border: #F5D5A6;
+
+  --risk-high-bg: #FDECEC;
+  --risk-high-text: #B42318;
+  --risk-high-border: #F6BCBA;
+
+  /* Typography */
+  --font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Scale */
+  --text-scale: 1;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Elevation (restrained) */
+  --shadow-subtle: 0 1px 2px rgba(18, 24, 36, 0.05);
+  --shadow-card: 0 8px 24px -14px rgba(18, 24, 36, 0.12);
+  --shadow-drawer: -12px 0 36px rgba(18, 24, 36, 0.16);
+
+  /* Layout */
+  --container-max: 1280px;
+  --header-height: 66px;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0D121B;
+  --bg-surface: #141C29;
+  --bg-subtle: #1B2536;
+  --bg-elevated: #1A2334;
+  --bg-mark: #713F12;
+
+  --ink-primary: #EEF2F8;
+  --ink-secondary: #A9B6CC;
+  --ink-muted: #8291AB;
+  --ink-inverse: #0D121B;
+
+  --border-default: #253147;
+  --border-strong: #394A68;
+
+  --accent-primary: #5E9EFF;
+  --accent-primary-hover: #82B5FF;
+  --accent-soft: #162845;
+  --accent-border: #284676;
+
+  --risk-low-bg: #102B28;
+  --risk-low-text: #5EEAD4;
+  --risk-low-border: #1C4D47;
+
+  --risk-mid-bg: #2E200D;
+  --risk-mid-text: #FCD34D;
+  --risk-mid-border: #5C3F16;
+
+  --risk-high-bg: #331519;
+  --risk-high-text: #FDA4AF;
+  --risk-high-border: #66232B;
+
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 10px 28px -14px rgba(0, 0, 0, 0.48);
+  --shadow-drawer: -12px 0 40px rgba(0, 0, 0, 0.62);
+}
+
+[data-font-size="sm"] { --text-scale: 0.92; }
+[data-font-size="md"] { --text-scale: 1; }
+[data-font-size="lg"] { --text-scale: 1.1; }

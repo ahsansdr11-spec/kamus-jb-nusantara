@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-font-size="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leksikon JB Nusantara V3 — Kamus 2.002 Istilah JB, Anti-Scam &amp; 12 Alat Transaksi</title>
+  <meta name="description" content="Kamus rujukan terlengkap 2.002 kata, singkatan, dan sebutan dunia jual beli (JB) Indonesia dengan Liquid Glass optik, Analisis Chat anti-singkatan otomatis, Anti-Scam Scanner, Nota Digital PNG, dan 12 alat bantu transaksi." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/liquid-glass.css" />
+</head>
+<body>
+  <!-- Animated Moving Blue-White Blurred Gradient Mesh Background -->
+  <div class="ambient-mesh-bg" aria-hidden="true">
+    <div class="mesh-orb mesh-orb-1"></div>
+    <div class="mesh-orb mesh-orb-2"></div>
+    <div class="mesh-orb mesh-orb-3"></div>
+    <div class="mesh-orb mesh-orb-4"></div>
+  </div>
+
+  <!-- Inline SVG Optical Refraction Filter for True Liquid Glass -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <filter id="liquid-glass-refract" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <a href="#main-content" class="skip-link">Langsung ke isi kamus</a>
+
+  <header class="site-header liquid-glass">
+    <div class="container header-inner">
+      <a href="#top" class="brand" data-go-tab="kamus">
+        <span class="brand-logo-wrap">
+          <img src="assets/logo.png" alt="Logo Leksikon JB Nusantara" class="brand-logo" width="40" height="40" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Leksikon JB</span>
+          <span class="brand-sub">Kamus Jual Beli Nusantara</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" role="tablist" aria-label="Menu utama kamus">
+        <button type="button" class="nav-tab" role="tab" data-tab="kamus" aria-selected="true">Kamus</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="tools" aria-selected="false">Alat JB</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="decoder" aria-selected="false">Analisis Chat</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="practice" aria-selected="false">Latihan</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="bookmarks" aria-selected="false">
+          Tersimpan <span id="bm-badge" class="nav-badge" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="header-controls">
+        <div class="font-control" role="group" aria-label="Ukuran teks">
+          <button type="button" class="font-btn" data-font="sm" aria-pressed="false" title="Teks kecil">A-</button>
+          <button type="button" class="font-btn" data-font="md" aria-pressed="true" title="Teks normal">A</button>
+          <button type="button" class="font-btn" data-font="lg" aria-pressed="false" title="Teks besar">A+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-pressed="false">Mode Gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="search-masthead" class="masthead">
+    <div class="container">
+      <div class="masthead-top">
+        <div>
+          <h1>Kamus Jual Beli Indonesia</h1>
+          <p class="masthead-desc">
+            Pencarian instan <strong id="total-entries-num">2.002</strong> kata, singkatan, dan sebutan dunia JB—dilengkapi penjelasan mendalam yang mudah dipahami, pembersih singkatan chat otomatis, Anti-Scam Scanner, dan 12 alat bantu transaksi.
+          </p>
+        </div>
+        <div class="masthead-actions">
+          <button type="button" id="random-btn" class="btn-secondary liquid-glass">Istilah Acak</button>
+          <button type="button" class="btn-primary" data-go-tab="decoder">Analisis Chat JB</button>
+        </div>
+      </div>
+
+      <div class="search-box-wrap search-capsule liquid-glass">
+        <span class="lg-refract-rim" aria-hidden="true"></span>
+        <span class="search-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <label for="search-input" class="sr-only">Cari kata, singkatan, kepanjangan, atau arti JB</label>
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          autocomplete="off"
+          placeholder="Cari istilah, singkatan, atau artinya (misal: monsep, rekber, quishing, nokos, ex mining, sablon dtf)..."
+        />
+        <div class="search-right-tools">
+          <button type="button" id="search-clear" class="search-clear-btn" hidden>Hapus</button>
+          <kbd class="kbd-hint" title="Tekan garis miring untuk mulai mencari">/</kbd>
+        </div>
+        <ul id="suggest-list" class="suggest-list" role="listbox" hidden></ul>
+      </div>
+
+      <div id="history-row" class="quick-row"></div>
+      <div id="alpha-bar" class="alpha-bar liquid-glass" role="group" aria-label="Indeks alfabet A sampai Z"></div>
+    </div>
+  </section>
+
+  <main id="main-content" class="container">
+    <!-- TAB 1: KAMUS -->
+    <section id="view-kamus" class="view-panel">
+      <div class="workspace">
+        <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+        <aside id="kamus-sidebar" class="sidebar" aria-label="Filter dan rujukan kamus">
+          <div class="sidebar-mobile-header">
+            <strong>Filter &amp; Kategori Kamus</strong>
+            <button type="button" id="mobile-filter-close" class="drawer-close">Selesai</button>
+          </div>
+
+          <div class="panel-box wotd-box liquid-glass lg-card">
+            <span class="lg-refract-rim" aria-hidden="true"></span>
+            <div class="panel-title">
+              <span>Kata Hari Ini</span>
+            </div>
+            <div id="wotd-term" class="wotd-term">—</div>
+            <div id="wotd-exp" class="wotd-exp">—</div>
+            <p id="wotd-meaning" class="wotd-meaning"></p>
+            <button type="button" id="wotd-open" class="link-btn">Baca penjelasan lengkap</button>
+          </div>
+
+          <div class="panel-box liquid-glass">
+            <div class="panel-title">Kategori (14 Bidang)</div>
+            <ul id="category-list" class="filter-list"></ul>
+          </div>
+
+          <div class="panel-box liquid-glass">
+            <div class="panel-title">Tipe Entri</div>
+            <div class="pill-group" role="group" aria-label="Filter tipe entri">
+              <button type="button" class="pill-btn" data-type="Semua" aria-pressed="true">Semua</button>
+              <button type="button" class="pill-btn" data-type="Singkatan" aria-pressed="false">Singkatan</button>
+              <button type="button" class="pill-btn" data-type="Istilah" aria-pressed="false">Istilah</button>
+              <button type="button" class="pill-btn" data-type="Sebutan" aria-pressed="false">Sebutan</button>
+              <button type="button" class="pill-btn" data-type="Peringatan" aria-pressed="false">Peringatan</button>
+              <button type="button" class="pill-btn" data-type="Kustom" aria-pressed="false">Kustom</button>
+            </div>
+          </div>
+
+          <div class="panel-box liquid-glass">
+            <div class="panel-title">Tingkat Risiko Transaksi</div>
+            <div class="pill-group" role="group" aria-label="Filter tingkat risiko">
+              <button type="button" class="pill-btn" data-risk="Semua" aria-pressed="true">Semua</button>
+              <button type="button" class="pill-btn" data-risk="Rendah" aria-pressed="false">Aman / Netral</button>
+              <button type="button" class="pill-btn" data-risk="Sedang" aria-pressed="false">Perlu Teliti</button>
+              <button type="button" class="pill-btn" data-risk="Tinggi" aria-pressed="false">Rawan Scam</button>
+            </div>
+          </div>
+
+          <div class="panel-box liquid-glass">
+            <div class="panel-title">Unduh Data Kamus</div>
+            <div class="export-row">
+              <button type="button" id="export-json-btn" class="btn-secondary">JSON</button>
+              <button type="button" id="export-csv-btn" class="btn-secondary">CSV</button>
+            </div>
+          </div>
+        </aside>
+
+        <div>
+          <div class="results-toolbar">
+            <div class="results-left">
+              <button type="button" id="mobile-filter-open" class="mobile-filter-trigger liquid-glass">
+                Filter &amp; Kategori <span id="mobile-filter-count" class="nav-badge" hidden>0</span>
+              </button>
+              <div id="results-meta" class="results-meta">Memuat entri...</div>
+            </div>
+            <div class="toolbar-controls">
+              <label for="sort-select" class="sr-only">Urutkan hasil</label>
+              <select id="sort-select" class="select-input">
+                <option value="az">Urutkan: A – Z</option>
+                <option value="za">Urutkan: Z – A</option>
+                <option value="popular">Populer Dulu</option>
+                <option value="risk">Rawan Scam Dulu</option>
+              </select>
+              <div class="view-toggle" role="group" aria-label="Mode tampilan">
+                <button type="button" data-view="list" aria-pressed="true">Daftar</button>
+                <button type="button" data-view="grid" aria-pressed="false">Kartu</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="active-filters" class="active-filters" hidden></div>
+          <div id="entries-container" class="entries-container mode-list liquid-glass" aria-live="polite"></div>
+          <nav id="pagination" class="pagination" aria-label="Navigasi halaman kamus"></nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ALAT JB (10 Alat Bantu Praktis V2 + 5 Fitur Baru V3) -->
+    <section id="view-tools" class="view-panel" hidden>
+      <div class="feature-shell">
+        <div class="feature-header">
+          <h2>Pusat Alat Transaksi JB</h2>
+          <p>Lengkapi jual belimu dengan kalkulator nego &amp; margin, generator nota digital PNG, pembuat price list lapak, pelacak garansi personal, pembanding istilah, hingga kamus kustom pribadi.</p>
+        </div>
+
+        <div class="subnav-bar liquid-glass" role="tablist" aria-label="Pilih alat JB">
+          <button type="button" class="subnav-btn" role="tab" data-tool-panel="calc" aria-selected="true">Kalkulator &amp; Margin</button>
+          <button type="button" class="subnav-btn" role="tab" data-tool-panel="receipt" aria-selected="false">Nota Digital PNG</button>
+          <button type="button" class="subnav-btn" role="tab" data-tool-panel="pricelist" aria-selected="false">Price List Lapak</button>
+          <button type="button" class="subnav-btn" role="tab" data-tool-panel="warranty" aria-selected="false">Pelacak Garansi</button>
+          <button type="button" class="subnav-btn" role="tab" data-tool-panel="template" aria-selected="false">Template Iklan</button>
+          <button type="button" class="subnav-btn" role="tab" data-tool-panel="compare" aria-selected="false">Bandingkan Istilah</button>
+          <button type="button" class="subnav-btn" role="tab" data-tool-panel="checklist" aria-selected="false">Checklist Aman</button>
+          <button type="button" class="subnav-btn" role="tab" data-tool-panel="custom" aria-selected="false">Istilah Kustom</button>
+          <button type="button" class="subnav-btn" role="tab" data-tool-panel="stats" aria-selected="false">Statistik Korpus</button>
+        </div>
+
+        <!-- Tool 1: Kalkulator JB + FITUR BARU V3: Simulasi Margin & Laba Jualan -->
+        <div id="tool-panel-calc" class="tool-subpanel">
+          <div class="tool-grid">
+            <div class="tool-card liquid-glass">
+              <h3>Simulasi Margin &amp; Laba Jualan</h3>
+              <p class="tool-sub">Hitung laba bersih setelah potongan admin Shopee, Tokopedia, atau TikTok Shop agar tidak jual rugi.</p>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="mgn-hpp">Modal / HPP (Rp)</label>
+                  <input id="mgn-hpp" class="text-input" type="number" value="85000" min="0" step="1000" />
+                </div>
+                <div class="field-group">
+                  <label for="mgn-pack">Biaya Packing (Rp)</label>
+                  <input id="mgn-pack" class="text-input" type="number" value="4000" min="0" step="500" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="mgn-sell">Harga Jual (Rp)</label>
+                  <input id="mgn-sell" class="text-input" type="number" value="125000" min="0" step="1000" />
+                </div>
+                <div class="field-group">
+                  <label for="mgn-platform">Potongan Platform</label>
+                  <select id="mgn-platform" class="select-input">
+                    <option value="6.5">Shopee (~6,5%)</option>
+                    <option value="5.5">Tokopedia (~5,5%)</option>
+                    <option value="6">TikTok Shop (~6%)</option>
+                    <option value="10">Promo + Affiliate (10%)</option>
+                    <option value="0">Jual Langsung WA/COD (0%)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="mgn-out" class="calc-result-box"></div>
+            </div>
+
+            <div class="tool-card liquid-glass">
+              <h3>Kalkulator Nego (Wajar vs Afgan)</h3>
+              <p class="tool-sub">Cek apakah tawaranmu masih sopan atau sudah masuk kategori Afgan/Rosa.</p>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="calc-ask-price">Harga Buka Penjual (Rp)</label>
+                  <input id="calc-ask-price" class="text-input" type="number" value="1500000" min="0" step="50000" />
+                </div>
+                <div class="field-group">
+                  <label for="calc-bid-price">Harga Tawaran Kamu (Rp)</label>
+                  <input id="calc-bid-price" class="text-input" type="number" value="1300000" min="0" step="50000" />
+                </div>
+              </div>
+              <div id="calc-nego-out" class="calc-result-box"></div>
+            </div>
+
+            <div class="tool-card liquid-glass">
+              <h3>Kalkulator Fee Rekber &amp; Split Fee</h3>
+              <p class="tool-sub">Hitung estimasi biaya admin rekber serta total bersih yang diterima penjual.</p>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="calc-rekber-amount">Nominal Transaksi (Rp)</label>
+                  <input id="calc-rekber-amount" class="text-input" type="number" value="450000" min="0" step="10000" />
+                </div>
+                <div class="field-group">
+                  <label for="calc-rekber-payer">Penanggung Fee</label>
+                  <select id="calc-rekber-payer" class="select-input">
+                    <option value="buyer">Fee Buyer (Pembeli)</option>
+                    <option value="split">Split Fee (Bagi Dua)</option>
+                    <option value="seller">Fee Seller (Penjual)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="calc-rekber-out" class="calc-result-box"></div>
+            </div>
+
+            <div class="tool-card liquid-glass">
+              <h3>Kalkulator Pajak Robux 30%</h3>
+              <p class="tool-sub">Hitung harga Gamepass yang harus dipasang (After Tax vs Before Tax).</p>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="calc-robux-val">Jumlah Robux (R$)</label>
+                  <input id="calc-robux-val" class="text-input" type="number" value="1000" min="1" step="50" />
+                </div>
+                <div class="field-group">
+                  <label for="calc-robux-mode">Mode Transaksi</label>
+                  <select id="calc-robux-mode" class="select-input">
+                    <option value="after">After Tax (Terima Bersih)</option>
+                    <option value="before">Before Tax (Potong 30%)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="calc-robux-out" class="calc-result-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FITUR BARU V3: Generator Nota / Kwitansi Digital JB (Unduh PNG) -->
+        <div id="tool-panel-receipt" class="tool-subpanel" hidden>
+          <div class="tool-grid">
+            <div class="tool-card liquid-glass">
+              <h3>Buat Kwitansi / Nota Digital JB</h3>
+              <p class="tool-sub">Dokumentasikan transaksi barang second atau akun game agar kedua pihak punya pegangan tertulis.</p>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="rcp-seller">Nama Penjual / Toko</label>
+                  <input id="rcp-seller" class="text-input" type="text" placeholder="Toko Nusantara JB" />
+                </div>
+                <div class="field-group">
+                  <label for="rcp-buyer">Nama Pembeli</label>
+                  <input id="rcp-buyer" class="text-input" type="text" placeholder="Budi Santoso" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="rcp-item">Nama Barang / Akun</label>
+                <input id="rcp-item" class="text-input" type="text" placeholder="iPhone 13 128GB iBox Resmi" />
+              </div>
+              <div class="field-group">
+                <label for="rcp-cond">Kondisi / Spek / Minus</label>
+                <input id="rcp-cond" class="text-input" type="text" placeholder="Mulus 98%, BH 95%, fullset ori" />
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="rcp-price">Nominal Deal (Rp)</label>
+                  <input id="rcp-price" class="text-input" type="number" value="7850000" min="0" step="50000" />
+                </div>
+                <div class="field-group">
+                  <label for="rcp-method">Metode Pembayaran</label>
+                  <select id="rcp-method" class="select-input">
+                    <option value="Rekber Terverifikasi">Rekber Terverifikasi</option>
+                    <option value="COD / PCB Tunai">COD / PCB Tunai</option>
+                    <option value="Transfer Bank / QRIS">Transfer Bank / QRIS</option>
+                    <option value="Escrow Marketplace">Escrow Marketplace</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="rcp-note">Ketentuan Garansi Personal</label>
+                <input id="rcp-note" class="text-input" type="text" placeholder="Garansi personal 3 hari (no human error, wajib video unboxing)." />
+              </div>
+            </div>
+
+            <div class="tool-card liquid-glass">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
+                <h3>Pratinjau Nota Digital</h3>
+                <div style="display:flex;gap:0.45rem">
+                  <button type="button" id="rcp-copy-btn" class="btn-secondary">Salin Teks</button>
+                  <button type="button" id="rcp-download-btn" class="btn-primary">Unduh PNG</button>
+                </div>
+              </div>
+              <div id="rcp-preview"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FITUR BARU V3: Pembuat Price List / Katalog Lapak -->
+        <div id="tool-panel-pricelist" class="tool-subpanel" hidden>
+          <div class="tool-grid">
+            <div class="tool-card liquid-glass">
+              <h3>Susun Daftar Harga Lapak</h3>
+              <p class="tool-sub">Tambahkan stok barang atau layananmu, lalu salin format rapi untuk grup WA, saluran Telegram, atau bio IG.</p>
+              <div class="field-group">
+                <label for="pl-title">Judul Lapak</label>
+                <input id="pl-title" class="text-input" type="text" value="STOK READY LAPAK JB HARI INI" />
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="pl-item-name">Nama Item</label>
+                  <input id="pl-item-name" class="text-input" type="text" placeholder="Misal: ThinkPad X1 Carbon" />
+                </div>
+                <div class="field-group">
+                  <label for="pl-item-price">Harga</label>
+                  <input id="pl-item-price" class="text-input" type="text" placeholder="Rp5.200.000" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="pl-item-status">Status Stok</label>
+                  <select id="pl-item-status" class="select-input">
+                    <option value="READY">READY</option>
+                    <option value="PROMO">PROMO</option>
+                    <option value="BOOKED">BOOKED</option>
+                    <option value="SOLD">SOLD</option>
+                  </select>
+                </div>
+                <div class="field-group" style="justify-content:flex-end">
+                  <button type="button" id="pl-add-btn" class="btn-primary">Tambah ke Daftar</button>
+                </div>
+              </div>
+              <div id="pl-rows" class="war-list-stack"></div>
+            </div>
+
+            <div class="tool-card liquid-glass">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+                <h3>Format Siap Tempel</h3>
+                <button type="button" id="pl-copy-btn" class="btn-primary">Salin Price List</button>
+              </div>
+              <label for="pl-output" class="sr-only">Hasil format price list lapak</label>
+              <textarea id="pl-output" class="template-preview" readonly></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- FITUR BARU V3: Pelacak Garansi Personal & Transaksi -->
+        <div id="tool-panel-warranty" class="tool-subpanel" hidden>
+          <div class="tool-card liquid-glass">
+            <h3>Pelacak &amp; Countdown Garansi Personal</h3>
+            <p class="tool-sub">Simpan riwayat pembelian barang second atau akun game agar kamu tidak pernah kelewatan batas masa garansi personal.</p>
+            <form id="war-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0.65rem;align-items:end">
+              <div class="field-group">
+                <label for="war-item">Nama Barang / Akun</label>
+                <input id="war-item" class="text-input" type="text" placeholder="Contoh: MacBook Air M1 Second" required />
+              </div>
+              <div class="field-group">
+                <label for="war-seller">Nama Penjual / Toko</label>
+                <input id="war-seller" class="text-input" type="text" placeholder="Contoh: @lapakgadget" />
+              </div>
+              <div class="field-group">
+                <label for="war-date">Tanggal Beli</label>
+                <input id="war-date" class="text-input" type="date" />
+              </div>
+              <div class="field-group">
+                <label for="war-days">Garansi (Hari)</label>
+                <input id="war-days" class="text-input" type="number" value="7" min="1" max="365" />
+              </div>
+              <button type="submit" class="btn-primary">Simpan Pengingat</button>
+            </form>
+            <div id="war-list" class="war-list-stack"></div>
+          </div>
+        </div>
+
+        <!-- Tool: Generator Template Iklan & Format Rekber -->
+        <div id="tool-panel-template" class="tool-subpanel" hidden>
+          <div class="tool-grid">
+            <div class="tool-card liquid-glass">
+              <h3>Isi Detail Iklan / Rekber</h3>
+              <div class="field-group">
+                <label for="tpl-type">Jenis Format</label>
+                <select id="tpl-type" class="select-input">
+                  <option value="wts">Template WTS (Jual Barang/Akun)</option>
+                  <option value="wtb">Template WTB (Cari Barang/Akun)</option>
+                  <option value="rekber">Format Grup Rekber Resmi</option>
+                  <option value="lelang">Template Lelang Terbuka</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="tpl-item">Nama Barang / Akun</label>
+                <input id="tpl-item" class="text-input" type="text" placeholder="Contoh: iPhone 13 128GB iBox Resmi" />
+              </div>
+              <div class="field-group">
+                <label for="tpl-cond">Kondisi / Spek / Minus</label>
+                <input id="tpl-cond" class="text-input" type="text" placeholder="Contoh: Mulus 98%, BH 95%, fullset ori" />
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="tpl-price">Harga / Budget</label>
+                  <input id="tpl-price" class="text-input" type="text" placeholder="Rp7.850.000 nego tipis" />
+                </div>
+                <div class="field-group">
+                  <label for="tpl-loc">Lokasi / Pengiriman</label>
+                  <input id="tpl-loc" class="text-input" type="text" placeholder="Makassar / Rekber OK" />
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-card liquid-glass">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+                <h3>Hasil Siap Salin</h3>
+                <button type="button" id="tpl-copy-btn" class="btn-primary">Salin Template</button>
+              </div>
+              <label for="tpl-preview" class="sr-only">Pratinjau teks template iklan JB</label>
+              <textarea id="tpl-preview" class="template-preview" readonly></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool: Pembanding 2 Istilah Side-by-Side -->
+        <div id="tool-panel-compare" class="tool-subpanel" hidden>
+          <div class="tool-card liquid-glass">
+            <h3>Bandingkan Dua Istilah JB Sekaligus</h3>
+            <p class="tool-sub">Sering bingung beda Monsep dan Nosep, atau BNIB dan BNOB? Pilih dua istilah untuk melihat perbedaannya berdampingan.</p>
+            <div class="field-row">
+              <div class="field-group">
+                <label for="cmp-left-input">Istilah Pertama</label>
+                <input id="cmp-left-input" class="text-input" list="cmp-datalist" placeholder="Ketik istilah pertama..." />
+              </div>
+              <div class="field-group">
+                <label for="cmp-right-input">Istilah Kedua</label>
+                <input id="cmp-right-input" class="text-input" list="cmp-datalist" placeholder="Ketik istilah kedua..." />
+              </div>
+            </div>
+            <datalist id="cmp-datalist"></datalist>
+            <div id="cmp-presets" class="quick-row" style="margin-top:0"></div>
+          </div>
+          <div id="cmp-output" class="compare-grid"></div>
+        </div>
+
+        <!-- Tool: Checklist Transaksi Aman Interaktif -->
+        <div id="tool-panel-checklist" class="tool-subpanel" hidden>
+          <div class="tool-card liquid-glass">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:0.75rem;flex-wrap:wrap">
+              <div>
+                <h3>Checklist Transaksi Aman Sebelum Transfer</h3>
+                <p class="tool-sub">Centang setiap langkah verifikasi sebelum kamu mentransfer uang atau menyerahkan barang.</p>
+              </div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+                <label for="chk-scenario" class="sr-only">Pilih skenario transaksi</label>
+                <select id="chk-scenario" class="select-input">
+                  <option value="akun_game">Beli Akun Game</option>
+                  <option value="gadget_second">Beli HP / Laptop Second</option>
+                  <option value="cod_pcb">COD / PCB Tatap Muka</option>
+                  <option value="rekber_online">Transaksi Rekber Grup</option>
+                </select>
+                <button type="button" id="chk-reset-btn" class="btn-secondary">Reset</button>
+              </div>
+            </div>
+            <div class="checklist-progress">
+              <span id="chk-progress-text">0 dari 5 langkah aman selesai</span>
+            </div>
+            <div class="scam-bar-track" style="margin-top:0">
+              <div id="chk-progress-bar" class="scam-bar-fill" style="width:0%"></div>
+            </div>
+            <div id="chk-list" class="checklist-items"></div>
+          </div>
+        </div>
+
+        <!-- FITUR BARU V3: Kamus Saku Kustom (Tambah Istilah JB Pribadi) -->
+        <div id="tool-panel-custom" class="tool-subpanel" hidden>
+          <div class="tool-card liquid-glass">
+            <h3>Kamus Saku Kustom (Tambah Istilah Pribadi)</h3>
+            <p class="tool-sub">Tambahkan istilah lokal, singkatan grup, atau catatan transaksimu sendiri agar langsung muncul di pencarian kamus utama.</p>
+            <form id="ct-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0.65rem;align-items:end">
+              <div class="field-group">
+                <label for="ct-term">Istilah / Kode</label>
+                <input id="ct-term" class="text-input" type="text" placeholder="Contoh: COD Alun-Alun" required />
+              </div>
+              <div class="field-group">
+                <label for="ct-exp">Kepanjangan (Opsional)</label>
+                <input id="ct-exp" class="text-input" type="text" placeholder="Contoh: Titik Temu Rutin" />
+              </div>
+              <div class="field-group">
+                <label for="ct-cat">Bidang</label>
+                <select id="ct-cat" class="select-input">
+                  <option value="Komunitas & Panggilan JB">Komunitas &amp; Panggilan JB</option>
+                  <option value="Transaksi & Pembayaran">Transaksi &amp; Pembayaran</option>
+                  <option value="Istilah Game JB">Istilah Game JB</option>
+                  <option value="Kondisi Barang & Gadget">Kondisi Barang &amp; Gadget</option>
+                </select>
+              </div>
+              <div class="field-group" style="grid-column:1 / -1">
+                <label for="ct-meaning">Arti / Penjelasan</label>
+                <input id="ct-meaning" class="text-input" type="text" placeholder="Tulis penjelasan lengkap agar mudah kamu cari nanti..." required />
+              </div>
+              <button type="submit" class="btn-primary">Tambahkan ke Kamus</button>
+            </form>
+            <div id="ct-list" class="war-list-stack"></div>
+          </div>
+        </div>
+
+        <!-- Tool: Statistik & Peta Distribusi Korpus -->
+        <div id="tool-panel-stats" class="tool-subpanel" hidden>
+          <div id="stats-overview" class="stats-overview"></div>
+          <div class="tool-card liquid-glass">
+            <h3>Peta Distribusi 14 Bidang JB (Klik Baris untuk Menyaring Kamus)</h3>
+            <div id="stats-category-bars" class="bar-chart-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ANALISIS CHAT (AUTO-BERSIH SINGKATAN HARIAN + ANTI-SCAM SCANNER + TERJEMAHAN JB) -->
+    <section id="view-decoder" class="view-panel" hidden>
+      <div class="feature-shell">
+        <div class="feature-header">
+          <h2>Analisis Chat JB, Pembersih Singkatan &amp; Detektor Anti-Scam</h2>
+          <p>Tempelkan chat yang penuh singkatan harian (seperti <em>ak, mw, kmu, gk, yg, mhl2</em>) maupun istilah JB. Sistem otomatis menulis ulang menjadi <strong>kalimat bersih tanpa singkatan</strong>, menghitung <strong>Skor Keamanan (0–100)</strong>, dan menjelaskan setiap istilah JB dari <strong id="decoder-total-num">2.002</strong> entri.</p>
+        </div>
+
+        <label for="decoder-input" class="sr-only">Masukkan teks chat JB</label>
+        <textarea id="decoder-input" class="decoder-textarea" placeholder="Tempel chat JB di sini, contoh: bg ak mw bli akun ml yg monsep allun tp hrg jgn mhl2 bgt ya, kmu bs rekber aj gk biar amn gk kena hb?"></textarea>
+
+        <div class="decoder-controls">
+          <div id="decoder-samples" class="quick-row" style="margin-top:0"></div>
+          <div style="display:flex;gap:0.5rem">
+            <button type="button" id="decoder-clear-btn" class="btn-secondary">Bersihkan</button>
+            <button type="button" id="decoder-run-btn" class="btn-primary">Analisis &amp; Rapikan Chat</button>
+          </div>
+        </div>
+
+        <!-- V3: Kalimat Bersih Tanpa Singkatan (Otomatis) -->
+        <div id="clean-sentence-card" class="clean-sentence-card liquid-glass lg-card" hidden>
+          <span class="lg-refract-rim" aria-hidden="true"></span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap">
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;color:var(--accent-primary)">Kalimat Bersih Tanpa Singkatan (Otomatis)</div>
+              <label class="clean-mode-toggle" style="margin-top:0.25rem">
+                <input type="checkbox" id="clean-expand-jb-toggle" />
+                <span>Ikut jabarkan istilah JB ke bahasa biasa</span>
+              </label>
+            </div>
+            <button type="button" id="clean-copy-btn" class="btn-secondary">Salin Kalimat Bersih</button>
+          </div>
+          <div id="clean-sentence-text" class="clean-sentence-box"></div>
+          <div id="clean-abbrev-list" class="abbrev-chips-wrap"></div>
+        </div>
+
+        <!-- Anti-Scam Meter -->
+        <div id="scam-meter-card" class="scam-meter-card liquid-glass lg-card" hidden>
+          <span class="lg-refract-rim" aria-hidden="true"></span>
+          <div class="scam-meter-top">
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;color:var(--ink-muted)">Skor Keamanan Chat</div>
+              <div id="scam-verdict" style="font-size:1.15rem;font-weight:700;margin-top:0.1rem">—</div>
+            </div>
+            <div id="scam-score-num" class="scam-score-big">0/100</div>
+          </div>
+          <div class="scam-bar-track">
+            <div id="scam-bar-fill" class="scam-bar-fill" style="width:0%"></div>
+          </div>
+          <p id="scam-advice" style="font-size:0.9rem;color:var(--ink-secondary);margin-bottom:0.85rem"></p>
+          <div id="scam-flags-grid" class="scam-flags-grid"></div>
+        </div>
+
+        <div id="decoder-result" class="decoder-output-box liquid-glass" hidden>
+          <div class="panel-title">
+            <span>Hasil Terjemahan Istilah JB</span>
+            <span id="decoded-count" style="color:var(--accent-primary)">0 istilah terdeteksi</span>
+          </div>
+          <div id="decoded-highlighted" class="decoded-highlighted"></div>
+          <div id="decoded-grid" class="decoded-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LATIHAN (KUIS JB + MODE FLASHCARD 3D) -->
+    <section id="view-practice" class="view-panel" hidden>
+      <div class="feature-shell">
+        <div class="feature-header">
+          <h2>Latihan Paham Istilah JB</h2>
+          <p>Pilih antara Mode Flashcard 3D Kartu Balik untuk menghafal istilah penting secara santai atau Kuis Pilihan Ganda untuk menguji ketepatanmu.</p>
+        </div>
+
+        <div class="subnav-bar liquid-glass" role="tablist" aria-label="Pilih mode latihan">
+          <button type="button" class="subnav-btn" role="tab" data-practice-panel="flashcard" aria-selected="true">Mode Flashcard 3D</button>
+          <button type="button" class="subnav-btn" role="tab" data-practice-panel="quiz" aria-selected="false">Kuis Pilihan Ganda</button>
+        </div>
+
+        <!-- Practice A: Flashcard 3D -->
+        <div id="practice-panel-flashcard" class="practice-subpanel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">
+              <label for="fc-deck" style="font-size:0.86rem;font-weight:600;color:var(--ink-secondary)">Pilih Dek:</label>
+              <select id="fc-deck" class="select-input">
+                <option value="popular">Wajib Pemula (Populer)</option>
+                <option value="scam">Rawan Scam &amp; Anti-Tipu</option>
+                <option value="game">Akun &amp; Istilah Game</option>
+                <option value="gadget">Kondisi Barang &amp; Gadget</option>
+                <option value="all">Semua Istilah</option>
+              </select>
+            </div>
+            <span id="fc-counter" style="font-size:0.86rem;font-weight:600;color:var(--ink-muted)">Kartu 1</span>
+          </div>
+
+          <div class="flashcard-stage">
+            <div id="fc-card" class="flashcard-3d" role="button" tabindex="0" aria-label="Balik kartu flashcard">
+              <div class="flashcard-face flashcard-front liquid-glass">
+                <span class="lg-refract-rim" aria-hidden="true"></span>
+                <span id="fc-front-cat" class="tag tag-type">—</span>
+                <div id="fc-front-term" class="flashcard-term">—</div>
+                <p id="fc-front-hint" style="font-size:0.86rem;color:var(--ink-muted)">Klik atau tekan Enter untuk melihat arti</p>
+              </div>
+              <div class="flashcard-face flashcard-back liquid-glass">
+                <div id="fc-back-exp" style="font-weight:700;color:var(--accent-primary);font-size:0.96rem"></div>
+                <p id="fc-back-meaning" style="font-size:0.93rem;line-height:1.68;color:var(--ink-primary)"></p>
+                <div id="fc-back-example" class="chat-bubble" style="width:100%;font-size:0.86rem"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard-controls">
+            <div style="display:flex;gap:0.5rem">
+              <button type="button" id="fc-prev" class="btn-secondary">Sebelumnya</button>
+              <button type="button" id="fc-flip" class="btn-primary">Balik Kartu</button>
+              <button type="button" id="fc-next" class="btn-secondary">Berikutnya</button>
+            </div>
+            <button type="button" id="fc-shuffle" class="btn-secondary">Acak Urutan</button>
+          </div>
+        </div>
+
+        <!-- Practice B: Kuis Pilihan Ganda -->
+        <div id="practice-panel-quiz" class="practice-subpanel" hidden>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:0.85rem">
+            <label for="quiz-category" class="sr-only">Pilih kategori kuis</label>
+            <select id="quiz-category" class="select-input">
+              <option value="Semua">Semua Kategori</option>
+            </select>
+          </div>
+
+          <div class="quiz-stats">
+            <div class="stat-card liquid-glass">
+              <div class="stat-label">Skor Saat Ini</div>
+              <div id="quiz-score" class="stat-val">0</div>
+            </div>
+            <div class="stat-card liquid-glass">
+              <div class="stat-label">Beruntun (Streak)</div>
+              <div id="quiz-streak" class="stat-val">0</div>
+            </div>
+            <div class="stat-card liquid-glass">
+              <div class="stat-label">Skor Tertinggi</div>
+              <div id="quiz-best" class="stat-val">0</div>
+            </div>
+          </div>
+
+          <div class="quiz-card liquid-glass">
+            <div id="quiz-cat-badge" class="tag tag-cat" style="display:inline-block"></div>
+            <h3 id="quiz-term" class="quiz-prompt-term"></h3>
+            <p id="quiz-hint" style="color:var(--ink-secondary);font-size:0.9rem"></p>
+            <div id="quiz-options" class="quiz-options"></div>
+            <div id="quiz-feedback" class="quiz-feedback" hidden></div>
+            <div style="margin-top:1rem;display:flex;justify-content:flex-end">
+              <button type="button" id="quiz-next-btn" class="btn-primary" hidden>Pertanyaan Berikutnya</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: TERSIMPAN / BOOKMARK -->
+    <section id="view-bookmarks" class="view-panel" hidden>
+      <div class="feature-shell">
+        <div class="feature-header" style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap">
+          <div>
+            <h2>Kamus Saku Tersimpan</h2>
+            <p id="bm-count-label">0 istilah tersimpan di perangkat Anda.</p>
+          </div>
+          <div style="display:flex;gap:0.5rem">
+            <button type="button" id="bm-export-btn" class="btn-secondary">Ekspor CSV</button>
+            <button type="button" id="bm-clear-btn" class="btn-secondary">Hapus Semua</button>
+          </div>
+        </div>
+        <div id="bookmarks-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DETAIL DRAWER -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden>
+    <div class="drawer liquid-glass-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-lemma">
+      <div class="drawer-header liquid-glass">
+        <div>
+          <h2 id="drawer-lemma" class="drawer-lemma"></h2>
+          <div id="drawer-expansion" class="drawer-expansion"></div>
+        </div>
+        <button type="button" id="drawer-close" class="drawer-close" aria-label="Tutup panel detail">Tutup</button>
+      </div>
+      <div class="drawer-body">
+        <div id="drawer-tags" class="entry-meta" style="margin-top:0"></div>
+
+        <div class="drawer-actions">
+          <button type="button" id="drawer-speak-btn" class="btn-secondary">Dengarkan</button>
+          <button type="button" id="drawer-copy-btn" class="btn-secondary">Salin Arti</button>
+          <button type="button" id="drawer-share-btn" class="btn-secondary">Salin Link</button>
+          <button type="button" id="drawer-bm-btn" class="btn-primary" aria-pressed="false">Simpan</button>
+        </div>
+
+        <div class="drawer-section">
+          <h3>Arti &amp; Penjelasan Mudah Dipahami</h3>
+          <p id="drawer-meaning"></p>
+        </div>
+
+        <div class="drawer-section">
+          <h3>Asal-Usul &amp; Konteks Penggunaan</h3>
+          <p id="drawer-etymology"></p>
+        </div>
+
+        <div class="drawer-section">
+          <h3>Contoh Chat JB Nyata</h3>
+          <div class="chat-bubble">
+            <div class="chat-bubble-meta">Simulasi pesan di grup JB / WhatsApp</div>
+            <div id="drawer-example"></div>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <h3>Catatan Keamanan Transaksi</h3>
+          <div id="drawer-safety" class="safety-card"></div>
+        </div>
+
+        <div class="drawer-section">
+          <h3>Istilah Terkait</h3>
+          <div id="drawer-related" class="related-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer liquid-glass">
+    <div class="container footer-inner">
+      <span id="footer-copy">Leksikon JB Nusantara V3 — 2.002 entri terkurasi untuk transaksi jual beli daring yang lebih cerdas dan aman.</span>
+      <span>Tekan <kbd class="kbd-hint">/</kbd> untuk mencari cepat, <kbd class="kbd-hint">Esc</kbd> untuk menutup panel.</span>
+    </div>
+  </footer>
+
+  <script src="data/kamus-jb-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/slang-normalizer.js"></script>
+  <script src="js/decoder.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/tools-v3.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
