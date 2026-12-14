@@ -156,7 +156,7 @@ async function saveGlobalEntries(entries) {
 async function upsertGlobalEntry(entry) {
   const list = await getGlobalEntries();
   const idx = list.findIndex(
-    (e) => e.id === entry.id || e.term.toLowerCase() === entry.term.toLowerCase()
+    (e) => e.id === entry.id || (e.term.toLowerCase() === entry.term.toLowerCase() && String(e.expansion || '').toLowerCase() === String(entry.expansion || '').toLowerCase())
   );
   if (idx >= 0) {
     list[idx] = { ...list[idx], ...entry, updatedAt: new Date().toISOString() };

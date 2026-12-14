@@ -88,7 +88,7 @@ module.exports = async function handler(req, res) {
 
       const entry = {
         id,
-        slug: makeSlug(term),
+        slug: `${makeSlug(term)}-${id.slice(-6)}`,
         term,
         expansion,
         type,

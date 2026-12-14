@@ -33,12 +33,18 @@
       const list = Array.isArray(data.entries) ? data.entries : [];
       if (!list.length || !Array.isArray(window.KAMUS_JB_DATA)) return;
 
-      const existing = new Set(window.KAMUS_JB_DATA.map((e) => e.term.toLowerCase()));
+      const makeKey = (e) => `${String(e.term || "").toLowerCase()}||${String(e.expansion || "").toLowerCase()}`;
+      const existing = new Set(window.KAMUS_JB_DATA.map(makeKey));
+      const existingIds = new Set(window.KAMUS_JB_DATA.map((e) => String(e.id || "")));
       let added = 0;
       list.forEach((item) => {
-        if (item && item.term && !existing.has(item.term.toLowerCase())) {
+        if (!item || !item.term) return;
+        const k = makeKey(item);
+        const itemId = String(item.id || "");
+        if (!existing.has(k) && (!itemId || !existingIds.has(itemId))) {
           window.KAMUS_JB_DATA.unshift(item);
-          existing.add(item.term.toLowerCase());
+          existing.add(k);
+          if (itemId) existingIds.add(itemId);
           added++;
         }
       });

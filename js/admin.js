@@ -217,9 +217,9 @@
       fExample.value = d.example || "";
 
       const srcLabel =
-        d.provider === "gemini-ai"
-          ? "Draf selesai diisi oleh Gemini AI."
-          : "Draf selesai diisi oleh sistem otomatis (tambahkan GEMINI_API_KEY di Vercel untuk hasil AI penuh).";
+        d.provider && d.provider !== "smart-fallback"
+          ? `Draf selesai diisi oleh AI (${d.provider}).`
+          : "Draf selesai diisi oleh sistem cadangan otomatis.";
       showFeedback(`${srcLabel} Tinjau sebentar lalu klik Simpan Permanen ke Kamus Global.`, "success");
     } catch (_) {
       showFeedback("Tidak dapat menghubungi layanan lengkapi otomatis.", "error");
