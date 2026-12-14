@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk Akun | Leksikon JB Nusantara</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/liquid-glass.css" />
+  <link rel="stylesheet" href="css/auth-admin.css" />
+</head>
+<body class="auth-shell">
+  <div class="ambient-mesh-bg" aria-hidden="true">
+    <div class="mesh-orb mesh-orb-1"></div>
+    <div class="mesh-orb mesh-orb-2"></div>
+    <div class="mesh-orb mesh-orb-3"></div>
+    <div class="mesh-orb mesh-orb-4"></div>
+  </div>
+
+  <header class="site-header liquid-glass">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo-wrap">
+          <img src="assets/logo.png" alt="Logo Leksikon JB Nusantara" class="brand-logo" width="40" height="40" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Leksikon JB</span>
+          <span class="brand-sub">Kamus Jual Beli Nusantara</span>
+        </span>
+      </a>
+      <div class="header-controls">
+        <a href="index.html" class="header-auth-btn">Kembali ke Kamus</a>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-pressed="false">Mode Gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container auth-main">
+    <section class="auth-editorial">
+      <h1>Kelola kamus jual beli dari satu akun.</h1>
+      <p>
+        Masuk untuk mengakses akun pribadimu di Leksikon JB Nusantara. Akun admin dapat menambahkan kosakata baru secara global dan permanen dengan bantuan pengisian arti otomatis.
+      </p>
+      <ul class="auth-points">
+        <li>
+          <span class="auth-point-dot" aria-hidden="true"></span>
+          <span>Autentikasi aman berbasis database dengan sesi cookie terenkripsi.</span>
+        </li>
+        <li>
+          <span class="auth-point-dot" aria-hidden="true"></span>
+          <span>Admin dapat memasukkan kata baru lalu melengkapi arti, kategori, risiko, dan contoh chat secara otomatis.</span>
+        </li>
+        <li>
+          <span class="auth-point-dot" aria-hidden="true"></span>
+          <span>Setiap entri yang disimpan admin langsung muncul di pencarian semua pengunjung kamus.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="auth-card liquid-glass" aria-label="Formulir masuk dan daftar akun">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab-btn" id="tab-login" role="tab" aria-selected="true">Masuk</button>
+        <button type="button" class="auth-tab-btn" id="tab-register" role="tab" aria-selected="false">Daftar Akun</button>
+      </div>
+
+      <div id="auth-message" class="auth-alert" hidden role="alert"></div>
+
+      <form id="login-form" class="auth-form" autocomplete="on">
+        <div class="auth-field">
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" type="text" required autocomplete="username" placeholder="Masukkan username kamu" />
+        </div>
+
+        <div class="auth-field">
+          <label for="login-password">Password</label>
+          <div class="auth-input-wrap">
+            <input id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan password" />
+            <button type="button" class="pw-toggle-btn" data-toggle-pw="login-password">Lihat</button>
+          </div>
+        </div>
+
+        <button type="submit" id="login-submit" class="btn-primary" style="width:100%; padding:0.8rem 1rem;">Masuk Sekarang</button>
+      </form>
+
+      <form id="register-form" class="auth-form" hidden autocomplete="on">
+        <div class="auth-field">
+          <label for="reg-name">Nama Tampilan</label>
+          <input id="reg-name" name="displayName" type="text" required placeholder="Contoh: Raka Pratama" />
+        </div>
+
+        <div class="auth-field">
+          <label for="reg-username">Username</label>
+          <input id="reg-username" name="username" type="text" required autocomplete="username" placeholder="huruf kecil, angka, tanpa spasi" />
+        </div>
+
+        <div class="auth-field">
+          <label for="reg-password">Password</label>
+          <div class="auth-input-wrap">
+            <input id="reg-password" name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="Minimal 6 karakter" />
+            <button type="button" class="pw-toggle-btn" data-toggle-pw="reg-password">Lihat</button>
+          </div>
+        </div>
+
+        <button type="submit" id="reg-submit" class="btn-primary" style="width:100%; padding:0.8rem 1rem;">Buat Akun Baru</button>
+      </form>
+
+      <div class="auth-footer-links">
+        <span id="db-hint-text" style="color:var(--text-secondary);">Terhubung ke server autentikasi</span>
+        <a href="index.html">Buka Kamus</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leksikon JB Nusantara V4, Kamus 2.121 Istilah JB, Anti-Scam &amp; 12 Alat Transaksi</title>
-  <meta name="description" content="Kamus rujukan terlengkap 2.121 kata, singkatan, dan sebutan dunia jual beli (JB) Indonesia dengan Liquid Glass optik, Analisis Chat anti-singkatan otomatis, Anti-Scam Scanner, Nota Digital PNG, dan 12 alat bantu transaksi." />
+  <title>Leksikon JB Nusantara V5, Kamus 2.247 Istilah JB, Anti-Scam &amp; 12 Alat Transaksi</title>
+  <meta name="description" content="Kamus rujukan terlengkap 2.247 kata, singkatan, dan sebutan dunia jual beli (JB) Indonesia dengan Liquid Glass optik, Analisis Chat anti-singkatan otomatis, Anti-Scam Scanner, Nota Digital PNG, dan 12 alat bantu transaksi." />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/app.css" />
   <link rel="stylesheet" href="css/liquid-glass.css" />
+  <link rel="stylesheet" href="css/auth-admin.css" />
 </head>
 <body>
   <!-- Animated Moving Blue-White Blurred Gradient Mesh Background -->
@@ -63,6 +64,7 @@
           <button type="button" class="font-btn" data-font="md" aria-pressed="true" title="Teks normal">A</button>
           <button type="button" class="font-btn" data-font="lg" aria-pressed="false" title="Teks besar">A+</button>
         </div>
+        <a href="login.html" id="header-auth-link" class="header-auth-btn">Masuk</a>
         <button type="button" id="theme-toggle" class="icon-btn" aria-pressed="false">Mode Gelap</button>
       </div>
     </div>
@@ -74,7 +76,7 @@
         <div>
           <h1>Kamus Jual Beli Indonesia</h1>
           <p class="masthead-desc">
-            Pencarian instan <strong id="total-entries-num">2.121</strong> kata, singkatan, dan sebutan dunia JB, dilengkapi penjelasan mendalam yang mudah dipahami, pembersih singkatan chat otomatis, Anti-Scam Scanner, dan 12 alat bantu transaksi.
+            Pencarian instan <strong id="total-entries-num">2.247</strong> kata, singkatan, dan sebutan dunia JB, dilengkapi penjelasan mendalam yang mudah dipahami, pembersih singkatan chat otomatis, Anti-Scam Scanner, dan 12 alat bantu transaksi.
           </p>
         </div>
         <div class="masthead-actions">
@@ -196,7 +198,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: ALAT JB (10 Alat Bantu Praktis V2 + 5 Fitur Baru V4) -->
+    <!-- TAB 2: ALAT JB (10 Alat Bantu Praktis V2 + 5 Fitur Baru V5) -->
     <section id="view-tools" class="view-panel" hidden>
       <div class="feature-shell">
         <div class="feature-header">
@@ -216,7 +218,7 @@
           <button type="button" class="subnav-btn" role="tab" data-tool-panel="stats" aria-selected="false">Statistik Korpus</button>
         </div>
 
-        <!-- Tool 1: Kalkulator JB + FITUR BARU V4: Simulasi Margin & Laba Jualan -->
+        <!-- Tool 1: Kalkulator JB + FITUR BARU V5: Simulasi Margin & Laba Jualan -->
         <div id="tool-panel-calc" class="tool-subpanel">
           <div class="tool-grid">
             <div class="tool-card liquid-glass">
@@ -308,7 +310,7 @@
           </div>
         </div>
 
-        <!-- FITUR BARU V4: Generator Nota / Kwitansi Digital JB (Unduh PNG) -->
+        <!-- FITUR BARU V5: Generator Nota / Kwitansi Digital JB (Unduh PNG) -->
         <div id="tool-panel-receipt" class="tool-subpanel" hidden>
           <div class="tool-grid">
             <div class="tool-card liquid-glass">
@@ -366,7 +368,7 @@
           </div>
         </div>
 
-        <!-- FITUR BARU V4: Pembuat Price List / Katalog Lapak -->
+        <!-- FITUR BARU V5: Pembuat Price List / Katalog Lapak -->
         <div id="tool-panel-pricelist" class="tool-subpanel" hidden>
           <div class="tool-grid">
             <div class="tool-card liquid-glass">
@@ -414,7 +416,7 @@
           </div>
         </div>
 
-        <!-- FITUR BARU V4: Pelacak Garansi Personal & Transaksi -->
+        <!-- FITUR BARU V5: Pelacak Garansi Personal & Transaksi -->
         <div id="tool-panel-warranty" class="tool-subpanel" hidden>
           <div class="tool-card liquid-glass">
             <h3>Pelacak &amp; Countdown Garansi Personal</h3>
@@ -537,7 +539,7 @@
           </div>
         </div>
 
-        <!-- FITUR BARU V4: Kamus Saku Kustom (Tambah Istilah JB Pribadi) -->
+        <!-- FITUR BARU V5: Kamus Saku Kustom (Tambah Istilah JB Pribadi) -->
         <div id="tool-panel-custom" class="tool-subpanel" hidden>
           <div class="tool-card liquid-glass">
             <h3>Kamus Saku Kustom (Tambah Istilah Pribadi)</h3>
@@ -586,7 +588,7 @@
       <div class="feature-shell">
         <div class="feature-header">
           <h2>Analisis Chat JB, Pembersih Singkatan &amp; Detektor Anti-Scam</h2>
-          <p>Tempelkan chat yang penuh singkatan harian (seperti <em>ak, mw, kmu, gk, yg, mhl2</em>) maupun istilah JB. Sistem otomatis menulis ulang menjadi <strong>kalimat bersih tanpa singkatan</strong>, menghitung <strong>Skor Keamanan (0–100)</strong>, dan menjelaskan setiap istilah JB dari <strong id="decoder-total-num">2.121</strong> entri.</p>
+          <p>Tempelkan chat yang penuh singkatan harian (seperti <em>ak, mw, kmu, gk, yg, mhl2</em>) maupun istilah JB. Sistem otomatis menulis ulang menjadi <strong>kalimat bersih tanpa singkatan</strong>, menghitung <strong>Skor Keamanan (0–100)</strong>, dan menjelaskan setiap istilah JB dari <strong id="decoder-total-num">2.247</strong> entri.</p>
         </div>
 
         <label for="decoder-input" class="sr-only">Masukkan teks chat JB</label>
@@ -600,7 +602,7 @@
           </div>
         </div>
 
-        <!-- V4: Kalimat Bersih Tanpa Singkatan (Otomatis) -->
+        <!-- V5: Kalimat Bersih Tanpa Singkatan (Otomatis) -->
         <div id="clean-sentence-card" class="clean-sentence-card liquid-glass lg-card" hidden>
           <span class="lg-refract-rim" aria-hidden="true"></span>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap">
@@ -811,7 +813,7 @@
 
   <footer class="site-footer liquid-glass">
     <div class="container footer-inner">
-      <span id="footer-copy">Leksikon JB Nusantara V4, 2.121 entri terkurasi untuk transaksi jual beli daring yang lebih cerdas dan aman.</span>
+      <span id="footer-copy">Leksikon JB Nusantara V5, 2.247 entri terkurasi untuk transaksi jual beli daring yang lebih cerdas dan aman.</span>
       <span>Tekan <kbd class="kbd-hint">/</kbd> untuk mencari cepat, <kbd class="kbd-hint">Esc</kbd> untuk menutup panel.</span>
     </div>
   </footer>
@@ -824,5 +826,6 @@
   <script src="js/tools.js"></script>
   <script src="js/tools-v3.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/global-sync.js"></script>
 </body>
 </html>

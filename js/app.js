@@ -1179,4 +1179,10 @@
 
   applyFiltersAndRender();
   checkDeepLink();
+
+  window.addEventListener("ljb:global-entries-loaded", () => {
+    if (typeof window.LJB_REFRESH_CUSTOM_TERMS === "function") {
+      window.LJB_REFRESH_CUSTOM_TERMS();
+    }
+  });
 })();

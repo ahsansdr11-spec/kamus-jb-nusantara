@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin Global | Leksikon JB Nusantara</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/liquid-glass.css" />
+  <link rel="stylesheet" href="css/auth-admin.css" />
+</head>
+<body class="auth-shell">
+  <div class="ambient-mesh-bg" aria-hidden="true">
+    <div class="mesh-orb mesh-orb-1"></div>
+    <div class="mesh-orb mesh-orb-2"></div>
+    <div class="mesh-orb mesh-orb-3"></div>
+    <div class="mesh-orb mesh-orb-4"></div>
+  </div>
+
+  <header class="site-header liquid-glass">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo-wrap">
+          <img src="assets/logo.png" alt="Logo Leksikon JB Nusantara" class="brand-logo" width="40" height="40" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Leksikon JB</span>
+          <span class="brand-sub">Panel Admin Kamus Global</span>
+        </span>
+      </a>
+      <div class="header-controls">
+        <a href="index.html" class="header-auth-btn">Lihat Kamus</a>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-pressed="false">Mode Gelap</button>
+        <button type="button" id="logout-btn" class="icon-btn">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <div class="admin-header-bar">
+      <div>
+        <h1>Panel Admin Kamus Global</h1>
+        <p id="admin-welcome">Memeriksa sesi admin...</p>
+      </div>
+      <div class="admin-status-pills">
+        <span class="status-pill" id="pill-db">
+          <span class="status-dot" id="pill-db-dot" aria-hidden="true"></span>
+          <span id="pill-db-text">Memeriksa database...</span>
+        </span>
+        <span class="status-pill" id="pill-count">0 entri global</span>
+        <span class="status-pill" id="pill-users" hidden>0 akun terdaftar</span>
+      </div>
+    </div>
+
+    <div id="admin-banner" class="auth-alert is-info" hidden style="margin-bottom:1.25rem;"></div>
+
+    <div class="admin-grid">
+      <section class="admin-panel-card liquid-glass" aria-labelledby="composer-heading">
+        <h2 id="composer-heading">Tambah Kata Permanen ke Kamus Global</h2>
+        <p class="admin-panel-sub">
+          Ketik kata, singkatan, atau sebutan baru lalu klik Lengkapi Otomatis agar sistem mencari arti, kategori, tingkat risiko, dan contoh kalimat chat JB untuk kamu tinjau sebelum disimpan.
+        </p>
+
+        <div id="form-feedback" class="auth-alert" hidden role="status" style="margin-bottom:1rem;"></div>
+
+        <form id="global-entry-form" class="auth-form">
+          <input type="hidden" id="ge-id" value="" />
+
+          <div class="ai-fetch-row">
+            <div class="auth-field">
+              <label for="ge-term">Kata, Singkatan, atau Sebutan</label>
+              <input id="ge-term" type="text" required placeholder="Contoh: Nokos Indo, Full Reff, WTT, Mabar" />
+            </div>
+            <button type="button" id="btn-ai-enrich" class="btn-ai-magic">Lengkapi Otomatis (AI)</button>
+          </div>
+
+          <div class="auth-field">
+            <label for="ge-context">Catatan Konteks Singkat (Opsional untuk bantu AI)</label>
+            <input id="ge-context" type="text" placeholder="Contoh: biasa dipakai di jual beli akun streaming atau game ML" />
+          </div>
+
+          <div class="auth-field">
+            <label for="ge-expansion">Kepanjangan / Padanan Singkat</label>
+            <input id="ge-expansion" type="text" required placeholder="Akan terisi otomatis atau ketik manual" />
+          </div>
+
+          <div class="admin-three-col">
+            <div class="auth-field">
+              <label for="ge-type">Jenis Entri</label>
+              <select id="ge-type">
+                <option value="Istilah">Istilah</option>
+                <option value="Singkatan">Singkatan</option>
+                <option value="Sebutan">Sebutan</option>
+                <option value="Peringatan">Peringatan</option>
+              </select>
+            </div>
+            <div class="auth-field">
+              <label for="ge-category">Bidang / Kategori</label>
+              <select id="ge-category">
+                <option value="Komunitas & Panggilan JB">Komunitas & Panggilan JB</option>
+                <option value="Transaksi & Pembayaran">Transaksi & Pembayaran</option>
+                <option value="Rekber & Perantara">Rekber & Perantara</option>
+                <option value="Negosiasi & Harga">Negosiasi & Harga</option>
+                <option value="Istilah Game JB">Istilah Game JB</option>
+                <option value="Akun Game & Bind">Akun Game & Bind</option>
+                <option value="Joki & Jasa Digital">Joki & Jasa Digital</option>
+                <option value="Kondisi Barang & Gadget">Kondisi Barang & Gadget</option>
+                <option value="Logistik & Pengiriman">Logistik & Pengiriman</option>
+                <option value="E-Commerce & Marketplace">E-Commerce & Marketplace</option>
+                <option value="Keamanan & Anti-Scam">Keamanan & Anti-Scam</option>
+                <option value="Koleksi, K-Pop & Hobi">Koleksi, K-Pop & Hobi</option>
+                <option value="Otomotif & Properti">Otomotif & Properti</option>
+                <option value="Thrifting & Sneakers">Thrifting & Sneakers</option>
+              </select>
+            </div>
+            <div class="auth-field">
+              <label for="ge-risk">Tingkat Risiko</label>
+              <select id="ge-risk">
+                <option value="Rendah">Rendah</option>
+                <option value="Sedang">Sedang</option>
+                <option value="Tinggi">Tinggi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="ge-meaning">Arti & Penjelasan Lengkap</label>
+            <textarea id="ge-meaning" rows="4" required placeholder="Penjelasan lengkap yang mudah dipahami pengunjung kamus..."></textarea>
+          </div>
+
+          <div class="auth-field">
+            <label for="ge-example">Contoh Penggunaan di Chat JB</label>
+            <textarea id="ge-example" rows="2" required placeholder="Contoh kalimat percakapan jual beli yang alami..."></textarea>
+          </div>
+
+          <div class="admin-actions-row">
+            <button type="submit" id="btn-save-global" class="btn-primary" style="padding:0.78rem 1.3rem;">Simpan Permanen ke Kamus Global</button>
+            <button type="button" id="btn-reset-form" class="icon-btn">Reset Form</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-panel-card liquid-glass" aria-labelledby="list-heading">
+        <h2 id="list-heading">Entri Global Tersimpan</h2>
+        <p class="admin-panel-sub">
+          Daftar kata yang kamu tambahkan lewat Panel Admin. Semua kata di bawah ini langsung aktif dan muncul di pencarian publik semua pengunjung.
+        </p>
+
+        <div class="auth-field">
+          <label for="global-search" class="sr-only">Cari entri global</label>
+          <input id="global-search" type="search" placeholder="Filter entri global tersimpan..." />
+        </div>
+
+        <div id="global-list" class="global-list-wrap">
+          <p style="color:var(--text-secondary); font-size:0.9rem;">Memuat daftar entri global...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
